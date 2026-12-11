@@ -178,6 +178,39 @@ Trafik ve cihaz tanımlayıcıları hariç tutulmuştur.</value></data>
   <data name="TrustedKeyUnavailable" xml:space="preserve"><value>Anahtar kullanılamıyor</value></data>
   <data name="TrustedPairedFormat" xml:space="preserve"><value>Eşleştirildi: {0}</value></data>
   <data name="SnapshotStartingMessage" xml:space="preserve"><value>Özel bağlantı yöneticisi başlatılıyor</value></data>
+  <data name="ManagerConnectPhone" xml:space="preserve"><value>Başlamak için USB üzerinden bir telefon bağlayın</value></data>
+  <data name="ManagerSelectUsbPhone" xml:space="preserve"><value>Bağlanmak için USB ile bağlı bir telefon seçin</value></data>
+  <data name="ManagerUsbDisconnectedWaiting" xml:space="preserve"><value>USB bağlantısı kesildi; güvenilen telefon bekleniyor</value></data>
+  <data name="ManagerPhoneDidNotReturn" xml:space="preserve"><value>Telefon yeniden bağlanmadı. USB ile yeniden bağlayıp Güvenli bağlan düğmesini seçin.</value></data>
+  <data name="ManagerWaitingForTrustedPhone" xml:space="preserve"><value>Güvenilen bir USB telefonu bekleniyor</value></data>
+  <data name="ManagerPreparingEncryptedConnection" xml:space="preserve"><value>Şifreli USB bağlantısı hazırlanıyor</value></data>
+  <data name="ManagerSelectPhoneToConnect" xml:space="preserve"><value>Bağlanmak için bir telefon seçin</value></data>
+  <data name="ManagerDisconnectedFromPhone" xml:space="preserve"><value>Telefonla bağlantı kesildi</value></data>
+  <data name="ManagerPhoneIdentityChanged" xml:space="preserve"><value>Telefonun kimliği değişti. Telefonu doğrulayın, sonra unutup yeniden eşleştirin.</value></data>
+  <data name="ManagerDisconnected" xml:space="preserve"><value>Bağlantı kesildi</value></data>
+  <data name="ManagerPhoneDidNotConnect" xml:space="preserve"><value>Telefon bağlanmadı. Telefonda USB Relay'i açın ve VPN'i onaylayın, sonra yeniden bağlanın.</value></data>
+  <data name="ManagerConnectionInterrupted" xml:space="preserve"><value>Bağlantı kesintiye uğradı. Güvenilen telefon yeniden deneniyor.</value></data>
+  <data name="ManagerPhoneDidNotConnectIfPrompted" xml:space="preserve"><value>Telefon bağlanmadı. Telefonda USB Relay'i açın ve istenirse VPN'i onaylayın.</value></data>
+  <data name="ManagerApproveVpnOnPhone" xml:space="preserve"><value>İstenirse telefonunuzdaki VPN'i onaylayın</value></data>
+  <data name="ManagerPhoneUsingPcInternet" xml:space="preserve"><value>Telefonunuz bu bilgisayarın internetini kullanıyor</value></data>
+  <data name="ManagerCheckingPhoneShare" xml:space="preserve"><value>Bu telefonun USB paylaşım modu kontrol ediliyor</value></data>
+  <data name="ManagerSwitchingToPhoneConnection" xml:space="preserve"><value>Windows, telefonun USB bağlantısına geçiyor</value></data>
+  <data name="ManagerUsbSharingCannotStart" xml:space="preserve"><value>USB paylaşımı bu telefonun geçerli USB modunda başlatılamıyor. Eşleştirilmiş telefonu doğrudan USB ile bağlayın.</value></data>
+  <data name="ManagerCouldNotSavePreviousUsbMode" xml:space="preserve"><value>Önceki USB modu kaydedilemedi</value></data>
+  <data name="ManagerPhoneCouldNotStartSharing" xml:space="preserve"><value>Bu telefon USB paylaşımını başlatamadı</value></data>
+  <data name="ManagerReconnectOrTurnOffTethering" xml:space="preserve"><value>Telefonu yeniden bağlayın veya Android'de USB bağlantı paylaşımını kapatın, sonra Bilgisayarın internetini kullan düğmesini seçin.</value></data>
+  <data name="ManagerPhoneInternetWorksPrefersOther" xml:space="preserve"><value>Telefonun interneti USB üzerinden çalışıyor. Windows hâlâ başka bir bağlantıyı tercih ediyor. Telefonu kullanmak için Windows'ta o bağlantıyı kesin.</value></data>
+  <data name="ManagerInternetVerifiedThroughPhone" xml:space="preserve"><value>İnternet, telefonun USB bağlantısı üzerinden doğrulandı</value></data>
+  <data name="ManagerUsbSharingOnUnverified" xml:space="preserve"><value>USB paylaşımı açık. Windows, telefon üzerinden interneti doğrulayamadı. Veri bağlantısını kontrol edin.</value></data>
+  <data name="ManagerRestoringPreviousUsbMode" xml:space="preserve"><value>Telefonun önceki USB modu geri yükleniyor</value></data>
+  <data name="ManagerReconnectPhoneTryPcInternet" xml:space="preserve"><value>Bu telefonu USB üzerinden yeniden bağlayın, sonra Bilgisayarın internetini kullan düğmesini yeniden seçin.</value></data>
+  <data name="ManagerConnectingPhoneToComputer" xml:space="preserve"><value>Telefon bu bilgisayara bağlanıyor</value></data>
+  <data name="ManagerUsbModeRestoredNotSaved" xml:space="preserve"><value>USB modu geri yüklendi ancak değişiklik kaydedilemedi. Bilgisayarın internetini kullan düğmesini yeniden seçin.</value></data>
+  <data name="ManagerPhoneSharingOverUsb" xml:space="preserve"><value>Bu telefon bağlantısını USB üzerinden paylaşıyor</value></data>
+  <data name="ManagerUsbSharingEnded" xml:space="preserve"><value>USB paylaşımı sona erdi</value></data>
+  <data name="ManagerCouldNotOpenLocalEndpoint" xml:space="preserve"><value>Yerel USB uç noktası açılamadı</value></data>
+  <data name="ManagerCouldNotGenerateSecureSession" xml:space="preserve"><value>Güvenli bir oturum oluşturulamadı</value></data>
+  <data name="ManagerCouldNotSavePairingSecurely" xml:space="preserve"><value>Bu eşleştirme güvenle kaydedilemedi</value></data>
 
   <data name="SetupTitle" xml:space="preserve"><value>USB Relay · Kurulum</value></data>
   <data name="SetupHeading" xml:space="preserve"><value>Birkaç adımda bağlanın</value></data>

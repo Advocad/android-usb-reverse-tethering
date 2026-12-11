@@ -255,6 +255,9 @@ public partial class App : System.Windows.Application
             result["tampered_assets_rejected"] = TamperedAssetsAreRejected();
             result["turkish_resources_complete"] = UiText.TurkishResourcesComplete();
             result["unsupported_language_uses_english"] = UiText.UnsupportedLanguageUsesEnglish();
+            result["manager_message_lookup"] =
+                UiText.ManagerMessage("Your phone is using this computer's Internet") == UiText.Get("ManagerPhoneUsingPcInternet")
+                && UiText.ManagerMessage("Synthetic unknown manager text") == "Synthetic unknown manager text";
             var view = new MainWindow(null);
             window = view;
             MainWindow = view;
@@ -338,8 +341,38 @@ public static class UiText
             .Replace(".resources", "", StringComparison.Ordinal),
         typeof(UiText).Assembly);
 
+    // Reverse table built once: exact English manager text -> Manager* key.
+    private static readonly System.Collections.Generic.Dictionary<string, string> ManagerKeysByEnglishText = BuildManagerKeysByEnglishText();
+
+    private static System.Collections.Generic.Dictionary<string, string> BuildManagerKeysByEnglishText()
+    {
+        var table = new System.Collections.Generic.Dictionary<string, string>();
+        var neutral = Resources.GetResourceSet(CultureInfo.GetCultureInfo("en"), true, true);
+        if (neutral != null)
+        {
+            foreach (DictionaryEntry entry in neutral)
+            {
+                if (entry.Key is string key && key.StartsWith("Manager", StringComparison.Ordinal)
+                    && entry.Value is string text)
+                    table[text] = key;
+            }
+        }
+        return table;
+    }
+
     public static string Get(string key) =>
         Resources.GetString(key) ?? throw new InvalidOperationException("Missing UI string: " + key);
+
+    // The manager sends fixed English texts; show the localized resource for a
+    // known text and leave every other text (including errors built elsewhere) unchanged.
+    public static string ManagerMessage(string? text) =>
+        text is null ? "" : ManagerKeysByEnglishText.TryGetValue(text, out var key) ? Resources.GetString(key) ?? text : text;
+
+    // The manager's fallback model name is the neutral DeviceDefaultModel text.
+    public static string DisplayModel(string model) =>
+        string.Equals(model, Resources.GetString("DeviceDefaultModel", CultureInfo.GetCultureInfo("en")), StringComparison.Ordinal)
+            ? Get("DeviceDefaultModel")
+            : model;
 
     // Badge strings are stored in upper case: uppercasing at runtime breaks the Turkish dotted I.
     public static string GetStateBadge(string state)

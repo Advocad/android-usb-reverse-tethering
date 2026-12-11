@@ -96,7 +96,7 @@ type session struct {
 
 const phoneStartupTimeout = 30 * time.Second
 
-var errPhoneStartupTimeout = errors.New("Phone did not connect. Open USB Relay on the phone and approve the VPN, then connect again.")
+var errPhoneStartupTimeout = errors.New(msgPhoneStartupTimeout)
 
 type Manager struct {
 	mu                 sync.Mutex
@@ -136,7 +136,7 @@ func New(backend Backend, host identity.Identity, config Config, save func(Confi
 		config.PhoneShares = shares
 		config.PhoneSharing = nil
 	}
-	return &Manager{bootID: hex.EncodeToString(boot), backend: backend, host: host, config: config, save: save, state: "disconnected", message: "Connect a phone over USB to begin", suppressed: map[string]bool{}, attempts: map[string]int{}, retry: map[string]time.Time{}, sharingMessages: map[string]string{}}
+	return &Manager{bootID: hex.EncodeToString(boot), backend: backend, host: host, config: config, save: save, state: "disconnected", message: msgConnectPhoneToBegin, suppressed: map[string]bool{}, attempts: map[string]int{}, retry: map[string]time.Time{}, sharingMessages: map[string]string{}}
 }
 func (m *Manager) Run(ctx context.Context) {
 	m.mu.Lock()
@@ -188,8 +188,8 @@ func (m *Manager) poll(ctx context.Context) {
 		}
 	}
 	m.devices = devices
-	if len(devices) > 0 && m.message == "Connect a phone over USB to begin" {
-		m.message = "Select a USB phone to connect"
+	if len(devices) > 0 && m.message == msgConnectPhoneToBegin {
+		m.message = msgSelectUSBPhoneToConnect
 	}
 	present := map[string]bool{}
 	ready := map[string]bool{}
@@ -209,13 +209,13 @@ func (m *Manager) poll(ctx context.Context) {
 		if !ready[m.active.device.Serial] {
 			m.active.cancel()
 			m.state = "reconnecting"
-			m.message = "USB disconnected; waiting for the trusted phone"
+			m.message = msgUSBDisconnectedWaiting
 		}
 		return
 	}
 	if m.resumeSerial != "" && !time.Now().Before(m.resumeUntil) {
 		m.resumeSerial = ""
-		m.message = "The phone did not return. Reconnect it over USB and choose Connect."
+		m.message = msgPhoneDidNotReturn
 	}
 	if m.phoneSwitching {
 		return
@@ -232,7 +232,7 @@ func (m *Manager) poll(ctx context.Context) {
 	}
 	if m.state == "adb_unavailable" || m.state == "reconnecting" {
 		m.state = "disconnected"
-		m.message = "Waiting for a trusted USB phone"
+		m.message = msgWaitingForTrustedPhone
 	}
 }
 func (m *Manager) trust(serial string) Trusted {
@@ -276,7 +276,7 @@ func (m *Manager) start(device adb.Device, remember, automatic bool) {
 	s := &session{device: device, cancel: cancel, done: make(chan struct{}), lastSample: time.Now()}
 	m.active = s
 	m.state = "connecting"
-	m.message = "Preparing the encrypted USB connection"
+	m.message = msgPreparingEncryptedConnection
 	expected := m.trust(device.Serial).Pin
 	settings := m.config.Settings
 	m.shutdown.Add(1)
@@ -293,24 +293,24 @@ func (m *Manager) start(device adb.Device, remember, automatic bool) {
 		m.active = nil
 		if m.isSharing(device.Serial) {
 			m.state = "disconnected"
-			m.message = "Select a phone to connect"
+			m.message = msgSelectPhoneToConnect
 			return
 		}
 		if errors.Is(err, relay.ErrPeerDisconnected) {
 			m.suppressed[device.Serial] = true
 			m.state = "disconnected"
-			m.message = "Disconnected from the phone"
+			m.message = msgDisconnectedFromPhone
 			return
 		}
 		if errors.Is(err, securetunnel.ErrIdentityChanged) {
 			m.suppressed[device.Serial] = true
 			m.state = "security_error"
-			m.message = "Phone identity changed. Verify the phone, then forget and pair it again."
+			m.message = msgPhoneIdentityChanged
 			return
 		}
 		if m.suppressed[device.Serial] || m.ctx.Err() != nil {
 			m.state = "disconnected"
-			m.message = "Disconnected"
+			m.message = msgDisconnected
 			return
 		}
 		if errors.Is(err, errPhoneStartupTimeout) && (!automatic || !m.config.Settings.AutoConnect) {
@@ -324,9 +324,9 @@ func (m *Manager) start(device adb.Device, remember, automatic bool) {
 			seconds := 1 << min(m.attempts[device.Serial]-1, 4)
 			m.retry[device.Serial] = time.Now().Add(time.Duration(seconds) * time.Second)
 			m.state = "reconnecting"
-			m.message = "Connection interrupted. Retrying the trusted phone."
+			m.message = msgConnectionInterrupted
 			if errors.Is(err, errPhoneStartupTimeout) {
-				m.message = "Phone did not connect. Open USB Relay on the phone and approve the VPN if prompted."
+				m.message = msgPhoneDidNotConnectIfPrompted
 			}
 			if expected == "" {
 				m.state = "error"
@@ -343,14 +343,14 @@ func (m *Manager) start(device adb.Device, remember, automatic bool) {
 func (m *Manager) runSession(ctx context.Context, s *session, expected string, remember, automatic bool, settings Settings, startupTimeout time.Duration) error {
 	listener, err := net.Listen("tcp4", "127.0.0.1:0")
 	if err != nil {
-		return errors.New("could not open a local USB endpoint")
+		return errors.New(msgCouldNotOpenLocalEndpoint)
 	}
 	defer listener.Close()
 	stop := context.AfterFunc(ctx, func() { listener.Close() })
 	defer stop()
 	nonce := make([]byte, 32)
 	if _, err = rand.Read(nonce); err != nil {
-		return errors.New("could not generate a secure session")
+		return errors.New(msgCouldNotGenerateSecureSession)
 	}
 	provision := adb.Provision{MTU: relay.MTU, Port: listener.Addr().(*net.TCPAddr).Port, Pin: m.host.Pin, Nonce: hex.EncodeToString(nonce), DNS: settings.DNS, Background: automatic, AttachID: m.bootID + ":" + s.device.Transport}
 	cleanup, err := m.backend.Prepare(ctx, s.device, provision, automatic)
@@ -365,7 +365,7 @@ func (m *Manager) runSession(ctx context.Context, s *session, expected string, r
 	m.mu.Lock()
 	if m.active == s && ctx.Err() == nil {
 		m.state = "waiting_for_phone"
-		m.message = "Approve the VPN on your phone if prompted"
+		m.message = msgApproveVPNOnPhone
 	}
 	m.mu.Unlock()
 	// Re-read the PC's addresses during the session so adapters that appear
@@ -394,7 +394,7 @@ func (m *Manager) runSession(ctx context.Context, s *session, expected string, r
 				copyConfig := m.config
 				copyConfig.Trusted = append(append([]Trusted{}, m.config.Trusted...), Trusted{Serial: s.device.Serial, Model: s.device.Model, Pin: pin, PairedAt: time.Now().UTC()})
 				if err := m.save(copyConfig); err != nil {
-					return errors.New("could not save this pairing securely")
+					return errors.New(msgCouldNotSavePairingSecurely)
 				}
 				m.config = copyConfig
 			}
@@ -402,7 +402,7 @@ func (m *Manager) runSession(ctx context.Context, s *session, expected string, r
 			s.started = time.Now()
 			m.attempts[s.device.Serial] = 0
 			m.state = "connected"
-			m.message = "Your phone is using this computer's Internet"
+			m.message = msgPhoneUsingPCInternet
 			return nil
 		})
 		stopPeerTimeout()
@@ -432,7 +432,7 @@ func (m *Manager) Disconnect() {
 		m.active.cancel()
 	}
 	m.state = "disconnected"
-	m.message = "Disconnected"
+	m.message = msgDisconnected
 }
 func (m *Manager) Forget(serial string) error {
 	m.mu.Lock()
@@ -498,7 +498,7 @@ func (m *Manager) Snapshot() Snapshot {
 		if d.State == "device" && m.isSharing(d.Serial) {
 			device.PhoneSharingMessage = m.sharingMessages[d.Serial]
 			if device.PhoneSharingMessage == "" {
-				device.PhoneSharingMessage = checkingPhoneShare
+				device.PhoneSharingMessage = msgCheckingPhoneShare
 			}
 		}
 		out.Devices = append(out.Devices, device)

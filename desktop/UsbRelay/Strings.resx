@@ -181,6 +181,39 @@ Traffic and device identifiers omitted.</value></data>
   <data name="TrustedKeyUnavailable" xml:space="preserve"><value>Key unavailable</value></data>
   <data name="TrustedPairedFormat" xml:space="preserve"><value>Paired {0}</value></data>
   <data name="SnapshotStartingMessage" xml:space="preserve"><value>Starting the private connection manager</value></data>
+  <data name="ManagerConnectPhone" xml:space="preserve"><value>Connect a phone over USB to begin</value></data>
+  <data name="ManagerSelectUsbPhone" xml:space="preserve"><value>Select a USB phone to connect</value></data>
+  <data name="ManagerUsbDisconnectedWaiting" xml:space="preserve"><value>USB disconnected; waiting for the trusted phone</value></data>
+  <data name="ManagerPhoneDidNotReturn" xml:space="preserve"><value>The phone did not return. Reconnect it over USB and choose Connect.</value></data>
+  <data name="ManagerWaitingForTrustedPhone" xml:space="preserve"><value>Waiting for a trusted USB phone</value></data>
+  <data name="ManagerPreparingEncryptedConnection" xml:space="preserve"><value>Preparing the encrypted USB connection</value></data>
+  <data name="ManagerSelectPhoneToConnect" xml:space="preserve"><value>Select a phone to connect</value></data>
+  <data name="ManagerDisconnectedFromPhone" xml:space="preserve"><value>Disconnected from the phone</value></data>
+  <data name="ManagerPhoneIdentityChanged" xml:space="preserve"><value>Phone identity changed. Verify the phone, then forget and pair it again.</value></data>
+  <data name="ManagerDisconnected" xml:space="preserve"><value>Disconnected</value></data>
+  <data name="ManagerPhoneDidNotConnect" xml:space="preserve"><value>Phone did not connect. Open USB Relay on the phone and approve the VPN, then connect again.</value></data>
+  <data name="ManagerConnectionInterrupted" xml:space="preserve"><value>Connection interrupted. Retrying the trusted phone.</value></data>
+  <data name="ManagerPhoneDidNotConnectIfPrompted" xml:space="preserve"><value>Phone did not connect. Open USB Relay on the phone and approve the VPN if prompted.</value></data>
+  <data name="ManagerApproveVpnOnPhone" xml:space="preserve"><value>Approve the VPN on your phone if prompted</value></data>
+  <data name="ManagerPhoneUsingPcInternet" xml:space="preserve"><value>Your phone is using this computer's Internet</value></data>
+  <data name="ManagerCheckingPhoneShare" xml:space="preserve"><value>Checking this phone's USB sharing mode</value></data>
+  <data name="ManagerSwitchingToPhoneConnection" xml:space="preserve"><value>Switching Windows to the phone's USB connection</value></data>
+  <data name="ManagerUsbSharingCannotStart" xml:space="preserve"><value>USB sharing cannot start in this phone's current USB mode. Connect the paired phone directly over USB.</value></data>
+  <data name="ManagerCouldNotSavePreviousUsbMode" xml:space="preserve"><value>Could not save the previous USB mode</value></data>
+  <data name="ManagerPhoneCouldNotStartSharing" xml:space="preserve"><value>This phone could not start USB sharing</value></data>
+  <data name="ManagerReconnectOrTurnOffTethering" xml:space="preserve"><value>Reconnect the phone or turn off USB tethering on Android, then choose Use PC internet</value></data>
+  <data name="ManagerPhoneInternetWorksPrefersOther" xml:space="preserve"><value>The phone's internet works over USB. Windows still prefers another connection. Disconnect it in Windows to use the phone.</value></data>
+  <data name="ManagerInternetVerifiedThroughPhone" xml:space="preserve"><value>Internet verified through the phone's USB connection</value></data>
+  <data name="ManagerUsbSharingOnUnverified" xml:space="preserve"><value>USB sharing is on. Windows could not verify internet through the phone. Check its data connection.</value></data>
+  <data name="ManagerRestoringPreviousUsbMode" xml:space="preserve"><value>Restoring the phone's previous USB mode</value></data>
+  <data name="ManagerReconnectPhoneTryPcInternet" xml:space="preserve"><value>Reconnect this phone over USB, then try Use PC internet again</value></data>
+  <data name="ManagerConnectingPhoneToComputer" xml:space="preserve"><value>Connecting the phone to this computer</value></data>
+  <data name="ManagerUsbModeRestoredNotSaved" xml:space="preserve"><value>USB mode was restored, but the change could not be saved. Try Use PC internet again.</value></data>
+  <data name="ManagerPhoneSharingOverUsb" xml:space="preserve"><value>This phone is sharing its connection over USB</value></data>
+  <data name="ManagerUsbSharingEnded" xml:space="preserve"><value>USB sharing ended</value></data>
+  <data name="ManagerCouldNotOpenLocalEndpoint" xml:space="preserve"><value>could not open a local USB endpoint</value></data>
+  <data name="ManagerCouldNotGenerateSecureSession" xml:space="preserve"><value>could not generate a secure session</value></data>
+  <data name="ManagerCouldNotSavePairingSecurely" xml:space="preserve"><value>could not save this pairing securely</value></data>
 
   <data name="SetupTitle" xml:space="preserve"><value>USB Relay · Setup</value></data>
   <data name="SetupHeading" xml:space="preserve"><value>Get connected in a few steps</value></data>
