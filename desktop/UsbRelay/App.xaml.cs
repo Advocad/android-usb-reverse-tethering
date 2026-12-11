@@ -159,7 +159,7 @@ public partial class App : System.Windows.Application
             disconnectItem.Enabled = !snapshot.PhoneSwitching && snapshot.Serial != "";
             if (tray != null)
             {
-                string label = string.Format(CultureInfo.CurrentCulture, UiText.Get("TrayStateFormat"), snapshot.State.Replace('_', ' '));
+                string label = string.Format(CultureInfo.CurrentCulture, UiText.Get("TrayStateFormat"), UiText.GetTrayState(snapshot.State));
                 tray.Text = label[..Math.Min(63, label.Length)];
             }
         };
@@ -337,6 +337,41 @@ public static class UiText
 
     public static string Get(string key) =>
         Resources.GetString(key) ?? throw new InvalidOperationException("Missing UI string: " + key);
+
+    // Badge strings are stored in upper case: uppercasing at runtime breaks the Turkish dotted I.
+    public static string GetStateBadge(string state)
+    {
+        if (string.IsNullOrEmpty(state))
+            return "";
+        string? text = StateKey(state) is string key ? Resources.GetString(key) : null;
+        return text ?? state.Replace('_', ' ').ToUpperInvariant();
+    }
+
+    public static string GetTrayState(string state)
+    {
+        if (string.IsNullOrEmpty(state))
+            return "";
+        return StateKey(state) is string key && Resources.GetString(key) is string text
+            ? text.ToLower(CultureInfo.CurrentUICulture)
+            : state.Replace('_', ' ');
+    }
+
+    private static string? StateKey(string state) => state switch
+    {
+        "starting" => "StateStarting",
+        "disconnected" => "StateDisconnected",
+        "connecting" => "StateConnecting",
+        "waiting_for_phone" => "StateWaitingForPhone",
+        "connected" => "StateConnected",
+        "reconnecting" => "StateReconnecting",
+        "switching" => "StateSwitching",
+        "phone_sharing" => "StatePhoneSharing",
+        "approval_required" => "StateApprovalRequired",
+        "security_error" => "StateSecurityError",
+        "adb_unavailable" => "StateAdbUnavailable",
+        "error" => "StateError",
+        _ => null
+    };
 }
 
 public sealed class StringExtension : MarkupExtension

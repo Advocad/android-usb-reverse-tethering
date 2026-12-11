@@ -140,7 +140,7 @@ public partial class MainWindow : Window
         bool connected = state == "connected";
 
         HeroMessage.Text = state == "phone_sharing" ? device!.PhoneSharingMessage : current.Message;
-        StatusText.Text = state.Replace('_', ' ').ToUpperInvariant();
+        StatusText.Text = UiText.GetStateBadge(state);
         StatusBadge.Background = (Brush)FindResource(connected ? "StatusConnectedSurface" : "StatusSurface");
         StatusText.Foreground = (Brush)FindResource(connected ? "StatusConnectedText" : "StatusText");
         HeroTitle.Text = state switch
