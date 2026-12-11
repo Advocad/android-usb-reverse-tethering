@@ -1,9 +1,12 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Globalization;
 using System.Linq;
 using System.Security.Principal;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -19,8 +22,6 @@ public partial class App : System.Windows.Application
     private Drawing.Icon? trayImage; private Backend? backend; private MainWindow? window; private bool exiting, trayTip;
     protected override async void OnStartup(StartupEventArgs e)
     {
-        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("en-US");
-        CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo("en-US");
         ApplyHighContrastPalette();
         base.OnStartup(e);
         if (e.Args.Contains("--self-test"))
@@ -252,6 +253,8 @@ public partial class App : System.Windows.Application
             Backend.VerifyAssets(AppContext.BaseDirectory);
             result["asset_hashes_verified"] = true;
             result["tampered_assets_rejected"] = TamperedAssetsAreRejected();
+            result["turkish_resources_complete"] = UiText.TurkishResourcesComplete();
+            result["unsupported_language_uses_english"] = UiText.UnsupportedLanguageUsesEnglish();
             var view = new MainWindow(null);
             window = view;
             MainWindow = view;
@@ -355,6 +358,36 @@ public static class UiText
             ? text.ToLower(CultureInfo.CurrentUICulture)
             : state.Replace('_', ' ');
     }
+
+    public static bool TurkishResourcesComplete()
+    {
+        // The resource sets are cached by the ResourceManager; disposing them would close the shared sets.
+        // createIfNotExists loads the set; for tr, parents are not tried, so a missing Turkish set fails here.
+        var neutral = Resources.GetResourceSet(CultureInfo.GetCultureInfo("en"), true, true);
+        var turkish = Resources.GetResourceSet(CultureInfo.GetCultureInfo("tr"), true, false);
+        if (neutral == null || turkish == null)
+            return false;
+        foreach (DictionaryEntry entry in neutral)
+        {
+            if (entry.Key is not string key || entry.Value is not string neutralText)
+                continue;
+            if (turkish.GetObject(key) is not string turkishText)
+                return false;
+            // The version must not go stale in one language after a release bump.
+            if (key == "VersionLabel" && turkishText != neutralText)
+                return false;
+            if (!Placeholders(neutralText).SetEquals(Placeholders(turkishText)))
+                return false;
+        }
+        return true;
+    }
+
+    public static bool UnsupportedLanguageUsesEnglish() =>
+        Resources.GetString("Disconnect", CultureInfo.GetCultureInfo("fi"))
+            == Resources.GetString("Disconnect", CultureInfo.GetCultureInfo("en"));
+
+    private static HashSet<string> Placeholders(string text) =>
+        Regex.Matches(text, @"\{(\d+(?:,[^}:]+)?(?::[^}]+)?)\}").Select(m => m.Groups[1].Value).ToHashSet();
 
     private static string? StateKey(string state) => state switch
     {
