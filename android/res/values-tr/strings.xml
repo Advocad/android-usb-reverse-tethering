@@ -33,6 +33,12 @@
     <string name="main_vpn_settings_cd">Android VPN ayarlarını aç</string>
     <string name="main_about_cd">USB Relay ve GPL lisansı hakkında</string>
 
+    <!-- UsbVpnService notification -->
+    <string name="notification_channel_name">USB bağlantısı</string>
+    <string name="notification_connecting">USB üzerinden bağlanılıyor</string>
+    <string name="notification_traffic_format">Giden %1$d paket / Gelen %2$d paket / TUN kaybı %3$d</string>
+    <string name="notification_disconnect">Bağlantıyı kes</string>
+
     <!-- AboutDialog -->
     <string name="about_title">USB Relay hakkında</string>
     <string name="about_message">Telif hakkı 2026 USB Relay katkıda bulunanları.\n\nYalnızca GNU GPL sürüm 3 kapsamında özgür yazılım. Bu lisansın şartlarına uyarak yeniden dağıtabilir ve değiştirebilirsiniz. Bu program hiçbir garanti vermez.</string>
