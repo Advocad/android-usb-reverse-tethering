@@ -13,6 +13,7 @@ import android.os.Looper;
 import android.provider.Settings;
 import android.view.View;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -118,17 +119,25 @@ public final class MainActivity extends Activity {
                     }
                     connect.setEnabled(configured);
                     connect.setAlpha(configured ? 1f : .45f);
-                    connect.setContentDescription(
+                    String connectDescription =
                             getString(
                                     configured
                                             ? R.string.main_connect_cd
-                                            : R.string.main_connect_cd_unavailable));
+                                            : R.string.main_connect_cd_unavailable);
+                    CharSequence currentDescription = connect.getContentDescription();
+                    if (currentDescription == null
+                            || !connectDescription.contentEquals(currentDescription)) {
+                        connect.setContentDescription(connectDescription);
+                    }
 
                     String error = status.getString("last_error", "");
                     boolean hasError = error != null && !error.isEmpty();
-                    details.setText(detailsText(current, configured, hasError));
+                    String fullDetails = detailsText(current, configured, hasError);
                     if (hasError) {
-                        details.append("\n" + getString(R.string.main_error_format, error));
+                        fullDetails += "\n" + getString(R.string.main_error_format, error);
+                    }
+                    if (!fullDetails.contentEquals(details.getText())) {
+                        details.setText(fullDetails);
                     }
                     handler.postDelayed(this, 1000);
                 }
@@ -167,6 +176,8 @@ public final class MainActivity extends Activity {
         fill.setColor(Color.rgb(66, 211, 178));
         fill.setCornerRadius(dp(14));
         connect.setBackground(fill);
+        // Keep scaled, multi-line text off the 14dp rounded corners.
+        connect.setPadding(dp(16), dp(12), dp(16), dp(12));
         layout.addView(
                 connect,
                 new LinearLayout.LayoutParams(
@@ -193,6 +204,9 @@ public final class MainActivity extends Activity {
                         status.edit().remove("last_error").apply();
                     }
                     startService(new Intent(this, UsbVpnService.class).setAction("stop"));
+                    // Show a cleared error right away instead of waiting for the next tick.
+                    handler.removeCallbacks(refresh);
+                    handler.post(refresh);
                 });
 
         Button vpnSettings = button(R.string.main_vpn_settings, R.string.main_vpn_settings_cd);
@@ -236,7 +250,18 @@ public final class MainActivity extends Activity {
                         ScrollView.LayoutParams.MATCH_PARENT,
                         ScrollView.LayoutParams.WRAP_CONTENT));
         setContentView(scroll);
-        getWindow().getDecorView().setSystemUiVisibility(0);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller != null) {
+                // Light icons over the dark background despite Theme.Material.Light.NoActionBar.
+                controller.setSystemBarsAppearance(
+                        0,
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
+            }
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(0);
+        }
     }
 
     private void startVpn() {
