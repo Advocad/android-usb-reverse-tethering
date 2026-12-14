@@ -108,6 +108,7 @@ public partial class App : System.Windows.Application
         Brush highlight = SystemColors.HighlightBrush;
         Resources["Accent"] = highlight;
         Resources["AccentForeground"] = SystemColors.HighlightTextBrush;
+        Resources["GuidanceText"] = text;
         Resources["Muted"] = text;
         Resources["Text"] = text;
         Resources["Surface"] = surface;
@@ -291,6 +292,17 @@ public partial class App : System.Windows.Application
                     && !view.HeroGuidance.Text.Contains('{');
             }
             result["error_states_show_guidance"] = errorStatesShowGuidance;
+            var stableTrusted = new Trusted { Serial = "stable-phone", Model = "Stable phone", Pin = "stable-pin", PairedAt = new DateTime(2026, 1, 1) };
+            view.Apply(new Snapshot { Devices = new() { new Device { Serial = "stable-phone", Model = "Stable phone", State = "device", Trusted = true, Pin = "stable-pin" } }, Trusted = new() { stableTrusted } });
+            var deviceSource = view.DeviceSelector.ItemsSource;
+            var trustedSource = view.TrustedList.ItemsSource;
+            // Equal values in a fresh list instance must not replace the items source and lose focus.
+            view.Apply(new Snapshot { Devices = new() { new Device { Serial = "stable-phone", Model = "Stable phone", State = "device", Trusted = true, Pin = "stable-pin" } }, Trusted = new() { new Trusted { Serial = "stable-phone", Model = "Stable phone", Pin = "stable-pin", PairedAt = new DateTime(2026, 1, 1) } } });
+            result["unchanged_lists_preserve_items_source"] = ReferenceEquals(view.DeviceSelector.ItemsSource, deviceSource) && ReferenceEquals(view.TrustedList.ItemsSource, trustedSource);
+            view.Apply(new Snapshot { State = "disconnected", Devices = new() { new Device { Serial = "unauth", State = "unauthorized" } } });
+            result["unauthorized_phone_shows_guidance"] = view.HeroGuidance.Visibility == Visibility.Visible && view.HeroGuidance.Text == UiText.Get("DeviceNotReadyGuidance");
+            var setup = new SetupWindow();
+            result["setup_window_uses_palette_resources"] = Equals(setup.Background, FindResource("Surface")) && Equals(setup.Foreground, FindResource("Text"));
             for (int i = 0; i < 30; i++)
                 view.Apply(new Snapshot { State = "connected", Message = "Your phone is using this computer's Internet", Serial = "synthetic-device", HostPin = new string('a', 64), Devices = new() { new Device { Serial = "synthetic-device", Model = "Demo Android phone", State = "device", Trusted = true } }, DownloadMbps = 120 + Math.Sin(i * .35) * 60, UploadMbps = 8 + Math.Cos(i * .4) * 3, DownloadBytes = 536870912, UploadBytes = 16777216, UptimeSeconds = 125, ActiveFlows = 12 });
             await Task.Delay(300);

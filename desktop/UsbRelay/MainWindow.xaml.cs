@@ -23,7 +23,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         Height = Math.Max(MinHeight, Math.Min(Height, SystemParameters.WorkArea.Height - 40));
         this.backend = backend;
-        SourceInitialized += (s, e) => { int dark = 1; DwmSetWindowAttribute(new WindowInteropHelper(this).Handle, 20, ref dark, 4); };
+        SourceInitialized += (s, e) => { if (!SystemParameters.HighContrast) { int dark = 1; DwmSetWindowAttribute(new WindowInteropHelper(this).Handle, 20, ref dark, 4); } };
         if (backend != null)
         {
             backend.Changed += snapshot => Dispatcher.InvokeAsync(() => Apply(snapshot));
@@ -44,11 +44,15 @@ public partial class MainWindow : Window
         bool connected = snapshot.State == "connected";
         string? selected = (DeviceSelector.SelectedItem as Device)?.Serial;
         // Replacing the list clears the selection for a moment; update the buttons once, after it is restored.
-        restoringSelection = true;
-        DeviceSelector.ItemsSource = snapshot.Devices;
+        // An unchanged list keeps its items source so the focused control is not rebuilt every second.
+        if (DevicesChanged(snapshot.Devices))
+        {
+            restoringSelection = true;
+            DeviceSelector.ItemsSource = snapshot.Devices;
+            DeviceSelector.SelectedItem = snapshot.Devices.FirstOrDefault(d => d.Serial == selected) ?? snapshot.Devices.FirstOrDefault(d => d.Serial == snapshot.Serial) ?? snapshot.Devices.FirstOrDefault();
+            restoringSelection = false;
+        }
         DeviceSelector.IsEnabled = snapshot.Devices.Count > 0;
-        DeviceSelector.SelectedItem = snapshot.Devices.FirstOrDefault(d => d.Serial == selected) ?? snapshot.Devices.FirstOrDefault(d => d.Serial == snapshot.Serial) ?? snapshot.Devices.FirstOrDefault();
-        restoringSelection = false;
         UpdateButtons();
         DownloadText.Text = snapshot.DownloadMbps.ToString("F1", CultureInfo.CurrentCulture);
         UploadText.Text = snapshot.UploadMbps.ToString("F1", CultureInfo.CurrentCulture);
@@ -57,7 +61,8 @@ public partial class MainWindow : Window
         UptimeText.Text = connected ? TimeSpan.FromSeconds(snapshot.UptimeSeconds).ToString(@"hh\:mm\:ss") : UiText.Get("UptimePlaceholder");
         PressureText.Text = string.Format(CultureInfo.CurrentCulture, UiText.Get("QueueRejectionsFormat"), snapshot.QueueRejections.ToString("N0", CultureInfo.CurrentCulture));
         HostPinText.Text = snapshot.HostPin;
-        TrustedList.ItemsSource = snapshot.Trusted;
+        if (TrustedChanged(snapshot.Trusted))
+            TrustedList.ItemsSource = snapshot.Trusted;
         NoTrustedText.Visibility = snapshot.Trusted.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         history.Enqueue((snapshot.DownloadMbps, snapshot.UploadMbps));
         while (history.Count > 30)
@@ -78,6 +83,30 @@ public partial class MainWindow : Window
         }
         SnapshotApplied?.Invoke(snapshot);
     }
+    private bool DevicesChanged(List<Device> next)
+    {
+        if (DeviceSelector.ItemsSource is not IReadOnlyList<Device> currentList || currentList.Count != next.Count)
+            return true;
+        for (int i = 0; i < next.Count; i++)
+        {
+            Device before = currentList[i], after = next[i];
+            if (before.Serial != after.Serial || before.Model != after.Model || before.State != after.State || before.Trusted != after.Trusted || before.PhoneSharingMessage != after.PhoneSharingMessage || before.Pin != after.Pin)
+                return true;
+        }
+        return false;
+    }
+    private bool TrustedChanged(List<Trusted> next)
+    {
+        if (TrustedList.ItemsSource is not IReadOnlyList<Trusted> currentList || currentList.Count != next.Count)
+            return true;
+        for (int i = 0; i < next.Count; i++)
+        {
+            Trusted before = currentList[i], after = next[i];
+            if (before.Serial != after.Serial || before.Model != after.Model || before.Pin != after.Pin || before.PairedAt != after.PairedAt)
+                return true;
+        }
+        return false;
+    }
     private static string Size(ulong value)
     {
         if (value >= 1073741824)
@@ -94,9 +123,14 @@ public partial class MainWindow : Window
             return;
         HeroGuidance.Text = message;
         HeroGuidance.Visibility = message.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
-        // WPF does not announce a live region on its own when the text changes.
+        // WPF does not announce a live region on its own when the text changes. Wait until layout
+        // applied the change so screen readers see the new text, not the previous one.
         if (message.Length > 0)
-            UIElementAutomationPeer.CreatePeerForElement(HeroGuidance)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+            Dispatcher.InvokeAsync(() =>
+            {
+                if (HeroGuidance.Text == message && HeroGuidance.Visibility == Visibility.Visible)
+                    UIElementAutomationPeer.CreatePeerForElement(HeroGuidance)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+            }, System.Windows.Threading.DispatcherPriority.Loaded);
     }
     private void UpdateButtons()
     {
@@ -138,7 +172,9 @@ public partial class MainWindow : Window
             "connecting" => UiText.Get("ConnectingGuidance"),
             _ => current.Devices.Count == 0
                 ? string.Format(CultureInfo.CurrentCulture, UiText.Get("FirstRunGuidance"), UiText.Get("TrustAndConnect"))
-                : ""
+                : device != null && device.State != "device"
+                    ? UiText.Get("DeviceNotReadyGuidance")
+                    : ""
         };
         ShowGuidance(guidance);
 

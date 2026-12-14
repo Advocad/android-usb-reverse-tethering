@@ -61,7 +61,7 @@
                                 </Border>
                                 <TextBlock x:Name="HeroTitle" Text="{local:String Key=HeroReady}" FontSize="25" FontWeight="SemiBold" Margin="0,17,0,9"/>
                                 <TextBlock x:Name="HeroMessage" Text="{local:String Key=HeroLookingForPhone}" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" MaxWidth="460" HorizontalAlignment="Left" MinHeight="28"/>
-                                <TextBlock x:Name="HeroGuidance" Foreground="{DynamicResource Accent}" FontSize="12" TextWrapping="Wrap" MaxWidth="460" HorizontalAlignment="Left" Margin="0,6,0,0" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite"/>
+                                <TextBlock x:Name="HeroGuidance" Foreground="{DynamicResource GuidanceText}" FontSize="12" TextWrapping="Wrap" MaxWidth="460" HorizontalAlignment="Left" Margin="0,6,0,0" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite"/>
                                 <ComboBox x:Name="DeviceSelector" AutomationProperties.Name="{local:String Key=DeviceSelectorName}" AutomationProperties.HelpText="{local:String Key=DeviceSelectorHelp}" HorizontalAlignment="Left" MinWidth="290" Margin="0,14,0,0" SelectionChanged="DeviceChanged" TabIndex="10">
                                     <ComboBox.ItemTemplate>
                                         <DataTemplate>
@@ -130,7 +130,12 @@
                                 <Polyline x:Name="UploadLine" Stroke="{DynamicResource UploadStroke}" StrokeThickness="2" StrokeDashArray="{DynamicResource UploadStrokeDashArray}"/>
                             </Canvas>
                             <DockPanel>
-                                <TextBlock Text="{local:String Key=ChartLegend}" Foreground="{DynamicResource Muted}" FontSize="11"/>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Line X1="0" Y1="5" X2="18" Y2="5" Stroke="{DynamicResource Accent}" StrokeThickness="2" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{local:String Key=DownloadLegend}" Foreground="{DynamicResource Muted}" FontSize="11" Margin="6,0,14,0" VerticalAlignment="Center"/>
+                                    <Line X1="0" Y1="5" X2="18" Y2="5" Stroke="{DynamicResource UploadStroke}" StrokeThickness="2" StrokeDashArray="{DynamicResource UploadStrokeDashArray}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{local:String Key=UploadLegend}" Foreground="{DynamicResource Muted}" FontSize="11" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
                                 <TextBlock x:Name="PressureText" Text="{local:String Key=QueueRejectionsInitial}" Foreground="{DynamicResource Muted}" FontSize="11" HorizontalAlignment="Right"/>
                             </DockPanel>
                         </StackPanel>

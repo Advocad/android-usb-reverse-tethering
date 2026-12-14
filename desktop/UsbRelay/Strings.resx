@@ -66,9 +66,12 @@
   <data name="LiveTraffic" xml:space="preserve"><value>Live traffic</value></data>
   <data name="Last30Seconds" xml:space="preserve"><value>Last 30 seconds</value></data>
   <data name="ChartLegend" xml:space="preserve"><value>● Download      ● Upload</value></data>
+  <data name="DownloadLegend" xml:space="preserve"><value>Download</value></data>
+  <data name="UploadLegend" xml:space="preserve"><value>Upload</value></data>
   <data name="ConnectionFootnote" xml:space="preserve"><value>Only phones you trust can reconnect automatically. First use requires Android's VPN approval.</value></data>
 
   <data name="FirstRunGuidance" xml:space="preserve"><value>No phone listed? Connect a data-capable USB cable, unlock the phone, allow USB debugging, then choose {0}.</value></data>
+  <data name="DeviceNotReadyGuidance" xml:space="preserve"><value>Unlock the phone, allow USB debugging if prompted, or reconnect the USB cable.</value></data>
   <data name="AttentionGuidance" xml:space="preserve"><value>USB Relay cannot reach its connection manager. Exit USB Relay from the tray icon, then open it again.</value></data>
   <data name="WaitingGuidance" xml:space="preserve"><value>Unlock the phone and approve the USB Relay connection and VPN prompts.</value></data>
   <data name="ReconnectingGuidance" xml:space="preserve"><value>Reconnect the USB cable or unlock the phone. A trusted phone reconnects automatically.</value></data>

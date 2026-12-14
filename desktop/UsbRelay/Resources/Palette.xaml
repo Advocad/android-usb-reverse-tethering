@@ -2,6 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!-- Shared colours. Keep one definition per value so the dark UI stays consistent. -->
     <SolidColorBrush x:Key="Accent" Color="#47D7B5"/>
+    <SolidColorBrush x:Key="GuidanceText" Color="#47D7B5"/>
     <SolidColorBrush x:Key="AccentForeground" Color="#082D27"/>
     <SolidColorBrush x:Key="Muted" Color="#91A2B9"/>
     <SolidColorBrush x:Key="Text" Color="#EAF1FA"/>

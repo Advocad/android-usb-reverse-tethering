@@ -59,6 +59,19 @@
                                 <Trigger Property="IsEnabled" Value="False">
                                     <Setter TargetName="Root" Property="Opacity" Value="0.4"/>
                                 </Trigger>
+                                <!-- Contrast themes already dim disabled content; keep the label readable instead. -->
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource TemplatedParent}}" Value="False"/>
+                                        <Condition Binding="{Binding Source={x:Static SystemParameters.HighContrast}}" Value="True"/>
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter TargetName="Root" Property="Opacity" Value="1"/>
+                                    <Setter TargetName="Root" Property="Background" Value="{x:Static SystemColors.WindowBrush}"/>
+                                    <Setter TargetName="Root" Property="BorderBrush" Value="{x:Static SystemColors.GrayTextBrush}"/>
+                                    <Setter TargetName="Root" Property="BorderThickness" Value="1"/>
+                                    <Setter Property="Foreground" Value="{x:Static SystemColors.GrayTextBrush}"/>
+                                    <Setter TargetName="Root" Property="TextElement.Foreground" Value="{x:Static SystemColors.GrayTextBrush}"/>
+                                </MultiDataTrigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
                     </Setter.Value>
