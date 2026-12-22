@@ -72,7 +72,8 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private String detailsText(String current, boolean configured, boolean hasError) {
+    private String detailsText(
+            String current, boolean configured, boolean hasError, boolean endedByComputer) {
         if ("connected".equals(current)) {
             return getString(R.string.main_details_connected);
         }
@@ -84,6 +85,9 @@ public final class MainActivity extends Activity {
         }
         if (!configured) {
             return getString(R.string.main_details_needs_setup);
+        }
+        if (endedByComputer) {
+            return getString(R.string.main_details_ended);
         }
         // The service reports disconnected right after a failure and keeps the error until the next attempt.
         if ("failed".equals(current) || ("disconnected".equals(current) && hasError)) {
@@ -132,8 +136,15 @@ public final class MainActivity extends Activity {
 
                     String error = status.getString("last_error", "");
                     boolean hasError = error != null && !error.isEmpty();
-                    String fullDetails = detailsText(current, configured, hasError);
-                    if (hasError) {
+                    // The computer closes the tunnel before it asks this app to stop, so the end of an
+                    // established session is a normal disconnect or an unplugged cable.
+                    boolean endedByComputer =
+                            ("disconnected".equals(current) || "failed".equals(current))
+                                    && "EOFException".equals(error)
+                                    && "transfer".equals(status.getString("phase", ""));
+                    String fullDetails =
+                            detailsText(current, configured, hasError, endedByComputer);
+                    if (hasError && !endedByComputer) {
                         fullDetails += "\n" + getString(R.string.main_error_format, error);
                     }
                     if (!fullDetails.contentEquals(details.getText())) {
