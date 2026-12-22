@@ -5,12 +5,12 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing version tag to build
+        description: Existing version tag used as the workflow ref
         required: true
 permissions:
   contents: read
 concurrency:
-  group: release-${{ github.ref }}-${{ inputs.tag }}
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   signed-release:
@@ -23,19 +23,22 @@ jobs:
       attestations: write
     steps:
       - name: Validate requested tag
-        id: tag
         shell: pwsh
         env:
           INPUT_TAG: ${{ inputs.tag }}
-          REF_TAG: ${{ github.ref_name }}
         run: |
-          $tag=if($env:INPUT_TAG){$env:INPUT_TAG}else{$env:REF_TAG}
-          if ($tag -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$') {throw 'Only version tags may publish releases'}
-          "tag=$tag" >> $env:GITHUB_OUTPUT
+          $tag=if($env:GITHUB_EVENT_NAME -ceq 'workflow_dispatch'){$env:INPUT_TAG}else{$env:GITHUB_REF_NAME}
+          if ($tag -cnotmatch '\Av[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?\z' -or $env:GITHUB_REF -cne "refs/tags/$tag") {
+            throw 'Run the release workflow on the matching version tag'
+          }
+          "RELEASE_TAG=$tag" >> $env:GITHUB_ENV
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: refs/tags/${{ steps.tag.outputs.tag }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
+      - name: Verify tagged source and version
+        shell: pwsh
+        run: ./scripts/Assert-ReleaseProvenance.ps1 -Tag $env:RELEASE_TAG
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
@@ -58,17 +61,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) {throw 'SDK license preparation failed'}
           & $sdkmanager 'platforms;android-36' 'build-tools;37.0.0'
           if ($LASTEXITCODE -ne 0) {throw 'SDK package setup failed'}
-      - name: Validate version and run checks before loading signing secrets
+      - name: Run checks before loading signing secrets
         shell: pwsh
-        env:
-          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
         run: |
-          $version=Get-Content -Raw version.json | ConvertFrom-Json
-          if ($env:RELEASE_TAG -ne ('v'+$version.version)) {throw 'Tag does not match version.json'}
-          python scripts/check-publication.py
+          python scripts/check-publication.py --commit $env:GITHUB_SHA
           if ($LASTEXITCODE -ne 0) {throw 'Publication checks failed'}
           ./check.ps1 -Sdk $env:ANDROID_HOME -Jdk $env:JAVA_HOME
           ./scripts/Install-InnoSetup.ps1
+          ./scripts/Assert-ReleaseProvenance.ps1 -Tag $env:RELEASE_TAG
       - name: Restore Android release key
         shell: pwsh
         env:
@@ -84,7 +84,6 @@ jobs:
         run: |
           if (-not $env:USB_RELAY_SIGNING_PASSWORD) {throw 'Signing password secret is missing'}
           ./scripts/Build-Release.ps1 -Sdk $env:ANDROID_HOME -Jdk $env:JAVA_HOME
-          ./scripts/Test-ReleasePackage.ps1
       - name: Remove temporary signing key
         if: always()
         shell: pwsh
@@ -94,7 +93,13 @@ jobs:
       - name: Test Windows install, update and uninstall
         shell: pwsh
         run: ./scripts/Test-Installer.ps1
+      - name: Verify release packages before attestation
+        shell: pwsh
+        run: |
+          ./scripts/Test-ReleasePackage.ps1
+          ./scripts/Assert-ReleaseProvenance.ps1 -Tag $env:RELEASE_TAG -BuildInfoPath build/release/artifacts/BUILD-INFO.json
       - name: Attest package provenance
+        id: attest
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: build/release/artifacts/*
@@ -102,8 +107,21 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+          ATTESTATION_BUNDLE: ${{ steps.attest.outputs.bundle-path }}
         run: |
+          # The signed checksum file covers the other artifacts verified by Test-ReleasePackage.ps1.
+          gh attestation verify build/release/artifacts/SHA256SUMS.txt --bundle $env:ATTESTATION_BUNDLE --repo $env:GITHUB_REPOSITORY --signer-workflow "$env:GITHUB_REPOSITORY/.github/workflows/release.yml" --signer-digest $env:GITHUB_SHA --source-ref $env:GITHUB_REF --source-digest $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) {throw 'Release attestation does not match the tagged workflow source'}
           $files=@(Get-ChildItem build/release/artifacts -File | ForEach-Object FullName)
-          gh release create $env:RELEASE_TAG @files --verify-tag --prerelease --title "USB Relay $env:RELEASE_TAG" --notes-file docs/RELEASE-NOTES.md
+          $draftUrl=gh release create $env:RELEASE_TAG @files --repo $env:GITHUB_REPOSITORY --draft --verify-tag --target $env:GITHUB_SHA --prerelease --title "USB Relay $env:RELEASE_TAG" --notes-file docs/RELEASE-NOTES.md
+          if ($LASTEXITCODE -ne 0) {throw 'GitHub release draft upload failed'}
+          $draftJson=gh release view $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --json databaseId,isDraft,tagName,url
+          if ($LASTEXITCODE -ne 0) {throw 'Could not find the uploaded GitHub release draft'}
+          $draft=$draftJson | ConvertFrom-Json
+          if (-not $draft.isDraft -or $draft.url -cne $draftUrl -or $draft.tagName -cne $env:RELEASE_TAG -or $draft.databaseId -le 0) {
+            throw 'GitHub release draft does not match the draft just uploaded'
+          }
+          ./scripts/Assert-ReleaseProvenance.ps1 -Tag $env:RELEASE_TAG -BuildInfoPath build/release/artifacts/BUILD-INFO.json
+          # GitHub does not offer a conditional publish by tag SHA. Protect version tag updates and deletions with a ruleset.
+          gh api --method PATCH "repos/$env:GITHUB_REPOSITORY/releases/$($draft.databaseId)" -F draft=false -f "tag_name=$env:RELEASE_TAG" -f "target_commitish=$env:GITHUB_SHA" --jq .html_url
           if ($LASTEXITCODE -ne 0) {throw 'GitHub release publication failed'}
