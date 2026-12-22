@@ -1,14 +1,15 @@
-# USB Relay 0.5.0-alpha.2
+# USB Relay 0.5.0-alpha.3
 
-USB Relay now shares your computer's internet with Android over USB on Windows, Linux, and macOS.
+USB Relay shares your computer's internet with Android over USB. This release adds Turkish, clearer guidance in both apps, and more dependable reconnects.
 
 ## What's changed
 
-- Linux and macOS have a foreground terminal app with explicit pairing, saved phone identities, and automatic reconnect for remembered phones.
-- All four Linux and macOS packages include the signed Android companion and checksums. ADB is installed separately.
-- The Windows app can switch between the computer's connection and Android USB tethering on compatible phones. Each phone's sharing mode is remembered separately, so unplugging a sharing phone leaves other phones free to connect.
-- This release also improves tunnel startup, Android shutdown, and Windows installer updates.
-- macOS forwards large IPv4 UDP datagrams through the same authenticated tunnel.
+- The Android and Windows apps are available in Turkish. They follow the system language.
+- Both apps say what to do next at each stage of a connection. The Windows app adds screen-reader labels, keyboard focus indicators, and support for contrast themes. The Android app supports larger text.
+- The phone can connect while another app is pinned to its screen.
+- A new ADB path in the Windows app works without a restart.
+- Addresses in `100.64.0.0/10`, including Tailscale, now need the local network permission. The computer's own addresses stay blocked when they change during a session.
+- Built with Go 1.27.5, which fixes four standard library vulnerabilities.
 
 ## Downloads
 

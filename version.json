@@ -1,7 +1,7 @@
 {
-  "version": "0.5.0-alpha.2",
+  "version": "0.5.0-alpha.3",
   "assemblyVersion": "0.5.0",
-  "androidVersionCode": 6,
+  "androidVersionCode": 7,
   "repository": "https://github.com/enesoglu/android-usb-reverse-tethering",
   "dotnetRuntime": "10.0.15",
   "androidPackage": "io.github.enesoglu.usbrelay"

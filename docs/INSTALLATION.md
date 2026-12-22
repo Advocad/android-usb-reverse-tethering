@@ -39,7 +39,7 @@ ADB is Google's tool for talking to an authorized Android device. Choose one opt
 
 - **Already installed**: USB Relay checks its managed tools folder, the standard Android SDK folder, `ANDROID_HOME`, and absolute folders in your PATH. An existing trusted copy can be used immediately.
 - **Guided download**: in Setup help, read Google's SDK terms, tick the consent box, and click **Download Google platform tools**. The app downloads from Google, verifies the archive's pinned SHA-256, checks extraction paths, and installs it in your user profile. No Google SDK ZIP is hosted by this project.
-- **Manual**: download [Windows platform tools](https://developer.android.com/tools/releases/platform-tools), accept the applicable terms, and extract the ZIP. In USB Relay open **Preferences → Android platform tools → Browse**, choose the extracted `adb.exe`, and select **Save preferences**. In builds that include the [Unreleased ADB reload change](https://github.com/enesoglu/android-usb-reverse-tethering/blob/main/CHANGELOG.md#unreleased), the new path applies to discovery and new sessions immediately. In 0.5.0-alpha.2, exit and reopen USB Relay.
+- **Manual**: download [Windows platform tools](https://developer.android.com/tools/releases/platform-tools), accept the applicable terms, and extract the ZIP. In USB Relay open **Preferences → Android platform tools → Browse**, choose the extracted `adb.exe`, and select **Save preferences**. The new path applies to discovery and new sessions immediately.
 
 The managed download is version-pinned for review and integrity. It is not an automatic updater. Keep an independently installed SDK up to date through its official tools. Google tools retain their own terms and notices.
 
@@ -94,7 +94,7 @@ Open **Preferences** in the Windows app:
 
 Click **Save preferences**. Use the tray icon to reopen the window. Use **Disconnect** to stop sharing for this attachment; use **Exit** to stop the Windows app completely. A manual stop stays stopped until a new USB attachment or an explicit Connect. After an Android force-stop, open the phone app and select **Connect** in Windows or reconnect the USB cable.
 
-Under **Network access**, **Allow access to other devices on my local network** is off by default. Choose it only if the phone needs access to other private-network devices. The PC itself stays blocked. In builds with the [Unreleased network policy](https://github.com/enesoglu/android-usb-reverse-tethering/blob/main/CHANGELOG.md#unreleased), this preference also covers carrier NAT addresses (`100.64.0.0/10`), including Tailscale. Select a public IPv4 resolver if you want to keep LAN access off. DNS and LAN changes apply to the next connection.
+Under **Network access**, **Allow access to other devices on my local network** is off by default. Choose it only if the phone needs access to other private-network devices. The PC itself stays blocked. This preference also covers carrier NAT addresses (`100.64.0.0/10`), including Tailscale. Select a public IPv4 resolver if you want to keep LAN access off. DNS and LAN changes apply to the next connection.
 
 ## 9. Understand fallback and speed
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.5.0-alpha.3
+
 - Use the Android and Windows apps in Turkish. Both follow the system language and use English for any other language.
 - On Android, see what to do next at each connection stage. The app supports larger text and uses larger, labeled touch targets.
 - Connect and reconnect while another app is pinned to the phone screen. The companion is now started in the background instead of through an activity, which Android refused with an "unpin this app" message on every retry.
