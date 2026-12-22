@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Write the release checksum list with LF line endings, so `sha256sum -c SHA256SUMS.txt` works on Linux.
+
 ## 0.5.0-alpha.3
 
 - Use the Android and Windows apps in Turkish. Both follow the system language and use English for any other language.

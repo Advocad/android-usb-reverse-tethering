@@ -135,7 +135,8 @@ try {
   $names+=$prefix+'-source.zip'
  }
  $sums=@($names | Sort-Object | ForEach-Object { (Get-FileHash -LiteralPath (Join-Path $stage $_) -Algorithm SHA256).Hash.ToLowerInvariant()+'  '+$_ })
- [IO.File]::WriteAllLines((Join-Path $stage 'SHA256SUMS.txt'),$sums,(New-Object Text.UTF8Encoding($false)))
+ # sha256sum on Linux reads a carriage return as part of the file name.
+ [IO.File]::WriteAllText((Join-Path $stage 'SHA256SUMS.txt'),(($sums -join "`n")+"`n"),(New-Object Text.UTF8Encoding($false)))
  & "$PSScriptRoot\Test-ReleasePackage.ps1" -Artifacts $stage -PayloadInventory $stagedInventory -SkipSourceArchive:$SkipSourceArchive
  if (Test-Path -LiteralPath $artifacts) {
   $backup=Join-Path $release ('artifacts-previous-'+[guid]::NewGuid())
