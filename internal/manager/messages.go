@@ -1,0 +1,40 @@
+package manager
+
+// Fixed user-facing messages sent to the desktop app. The desktop UI maps
+// these exact English texts to its own localized resources (Manager* keys),
+// so the strings here must not change without updating Strings.resx.
+const (
+	msgConnectPhoneToBegin            = "Connect a phone over USB to begin"
+	msgSelectUSBPhoneToConnect        = "Select a USB phone to connect"
+	msgUSBDisconnectedWaiting         = "USB disconnected; waiting for the trusted phone"
+	msgPhoneDidNotReturn              = "The phone did not return. Reconnect it over USB and choose Connect."
+	msgWaitingForTrustedPhone         = "Waiting for a trusted USB phone"
+	msgPreparingEncryptedConnection   = "Preparing the encrypted USB connection"
+	msgSelectPhoneToConnect           = "Select a phone to connect"
+	msgDisconnectedFromPhone          = "Disconnected from the phone"
+	msgPhoneIdentityChanged           = "Phone identity changed. Verify the phone, then forget and pair it again."
+	msgDisconnected                   = "Disconnected"
+	msgPhoneStartupTimeout            = "Phone did not connect. Open USB Relay on the phone and approve the VPN, then connect again."
+	msgConnectionInterrupted          = "Connection interrupted. Retrying the trusted phone."
+	msgPhoneDidNotConnectIfPrompted   = "Phone did not connect. Open USB Relay on the phone and approve the VPN if prompted."
+	msgApproveVPNOnPhone              = "Approve the VPN on your phone if prompted"
+	msgPhoneUsingPCInternet           = "Your phone is using this computer's Internet"
+	msgCheckingPhoneShare             = "Checking this phone's USB sharing mode"
+	msgSwitchingToPhoneConnection     = "Switching Windows to the phone's USB connection"
+	msgUSBSharingCannotStart          = "USB sharing cannot start in this phone's current USB mode. Connect the paired phone directly over USB."
+	msgCouldNotSavePreviousUSBMode    = "Could not save the previous USB mode"
+	msgPhoneCouldNotStartSharing      = "This phone could not start USB sharing"
+	msgReconnectOrTurnOffTethering    = "Reconnect the phone or turn off USB tethering on Android, then choose Use PC internet"
+	msgPhoneInternetWorksPrefersOther = "The phone's internet works over USB. Windows still prefers another connection. Disconnect it in Windows to use the phone."
+	msgInternetVerifiedThroughPhone   = "Internet verified through the phone's USB connection"
+	msgUSBSharingOnUnverified         = "USB sharing is on. Windows could not verify internet through the phone. Check its data connection."
+	msgRestoringPreviousUSBMode       = "Restoring the phone's previous USB mode"
+	msgReconnectPhoneTryPCInternet    = "Reconnect this phone over USB, then try Use PC internet again"
+	msgConnectingPhoneToComputer      = "Connecting the phone to this computer"
+	msgUSBModeRestoredNotSaved        = "USB mode was restored, but the change could not be saved. Try Use PC internet again."
+	msgPhoneSharingOverUSB            = "This phone is sharing its connection over USB"
+	msgUSBSharingEnded                = "USB sharing ended"
+	msgCouldNotOpenLocalEndpoint      = "could not open a local USB endpoint"
+	msgCouldNotGenerateSecureSession  = "could not generate a secure session"
+	msgCouldNotSavePairingSecurely    = "could not save this pairing securely"
+)

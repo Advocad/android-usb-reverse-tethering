@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Development build label (android:label in the development manifest). -->
+    <string name="app_name">USB Reverse Tether</string>
+    <!-- Public build label; the generated public manifest references this string. -->
+    <string name="app_name_public">USB Relay</string>
+
+    <!-- MainActivity -->
+    <string name="main_title">USB Relay</string>
+    <string name="main_eyebrow">ÖZEL İNTERNET · USB ÜZERİNDEN</string>
+    <string name="main_state_disconnected">Bağlı değil</string>
+    <string name="main_state_connecting">Bağlanıyor</string>
+    <string name="main_state_connected">Bağlı</string>
+    <string name="main_state_failed">Bağlantı başarısız oldu</string>
+    <string name="main_state_configuration_error">Kurulum hatası</string>
+    <string name="main_state_unknown">Bilinmeyen durum</string>
+    <string name="main_details_disconnected">Bağlantı yok.\nBilgisayarınızda USB Relay\'de Güvenli bağlan düğmesini seçin. Bilgisayar zaten bu telefonu bekliyorsa aşağıdaki Güvenli bağlan düğmesine dokunun.\nYeni bir VPN, telefonunuzdaki geçerli VPN\'in yerini alır.</string>
+    <string name="main_details_connecting">Bilgisayarınıza USB üzerinden bağlanılıyor.\nBir süre bekleyin. İşlem tamamlanmazsa Bağlantıyı kes düğmesine dokunun, ardından bilgisayarınızdan yeniden bağlanın.</string>
+    <string name="main_details_connected">TLS 1.3 · Doğrulanmış bilgisayar\nİnternet trafiğiniz USB üzerinden aktarılıyor.\nDurdurmak için aşağıdaki Bağlantıyı kes düğmesine dokunun.</string>
+    <string name="main_details_failed">Son bağlantı bir hatayla sona erdi.\nUSB kablosunu ve USB Relay\'in bilgisayarınızda açık olduğunu kontrol edin, ardından bilgisayarınızdan yeniden bağlanın.</string>
+    <string name="main_details_ended">Bağlantıyı bilgisayar sonlandırdı ya da USB kablosu çıkarıldı.\nYeniden bağlanmak için bilgisayarınızda USB Relay\'de Güvenli bağlan düğmesini seçin.</string>
+    <string name="main_details_needs_setup">Bilgisayarınızda USB Relay\'i açın ve bu telefonu seçin.\nKurulum tamamlanınca buradan bağlanabilirsiniz.</string>
+    <string name="main_details_configuration_error">Bilgisayarınızdan yapılan kurulum tamamlanmadı.\nBilgisayarınızda USB Relay\'i açıp bu telefonu yeniden seçin, sonra buraya dönün.</string>
+    <string name="main_details_unknown">Bilinmeyen durum.\nBağlantı çalışmıyorsa Bağlantıyı kes düğmesine dokunun, ardından bilgisayarınızdan yeniden bağlanın.</string>
+    <string name="main_error_format">Ayrıntılar: %1$s</string>
+    <string name="main_hint">Wi-Fi veya mobil veriye geçişi kesin olarak önlemek için Android ayarlarında Her zaman açık VPN\'i ve VPN olmadan bağlantıları engelle seçeneğini açın.</string>
+    <string name="main_connect">Güvenli bağlan</string>
+    <string name="main_disconnect">Bağlantıyı kes</string>
+    <string name="main_vpn_settings">Android VPN ayarları</string>
+    <string name="main_about">Hakkında ve GPL lisansı</string>
+    <string name="main_connect_cd">USB üzerinden güvenli bağlan</string>
+    <string name="main_connect_cd_unavailable">Güvenli bağlan. Bilgisayarınızda USB Relay kurulumu tamamlanana kadar kullanılamaz</string>
+    <string name="main_disconnect_cd">USB VPN bağlantısını kes</string>
+    <string name="main_vpn_settings_cd">Android VPN ayarlarını aç</string>
+    <string name="main_about_cd">USB Relay ve GPL lisansı hakkında</string>
+
+    <!-- UsbVpnService notification -->
+    <string name="notification_channel_name">USB bağlantısı</string>
+    <string name="notification_connecting">USB üzerinden bağlanılıyor</string>
+    <string name="notification_traffic_format">Giden %1$d paket / Gelen %2$d paket / TUN kaybı %3$d</string>
+    <string name="notification_disconnect">Bağlantıyı kes</string>
+
+    <!-- AboutDialog -->
+    <string name="about_title">USB Relay hakkında</string>
+    <string name="about_message">Telif hakkı 2026 USB Relay katkıda bulunanları.\n\nYalnızca GNU GPL sürüm 3 kapsamında özgür yazılım. Bu lisansın şartlarına uyarak yeniden dağıtabilir ve değiştirebilirsiniz. Bu program hiçbir garanti vermez.</string>
+    <string name="about_view_license">Lisansı görüntüle</string>
+    <string name="about_source_code">Kaynak kod</string>
+    <string name="about_close">Kapat</string>
+    <string name="about_license_title">GNU GPL sürüm 3</string>
+    <string name="about_license_fallback">GPL lisansı Windows paketine ve kaynak deposuna da dahildir.</string>
+</resources>

@@ -36,8 +36,7 @@ public final class UsbVpnService extends VpnService {
         @Override public void run() {
             Session session = current;
             if (session != null) {
-                String text = "Up " + session.up.get() + " packets / Down " + session.down.get()
-                    + " packets / TUN drops " + session.drops.get();
+                String text = getString(R.string.notification_traffic_format, session.up.get(), session.down.get(), session.drops.get());
                 getSharedPreferences("status",MODE_PRIVATE).edit().putLong("tun_drops",session.drops.get()).putLong("up_packets",session.up.get()).putLong("down_packets",session.down.get()).apply();
                 ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).notify(NOTICE, notification(text));
                 handler.postDelayed(this, 2000);
@@ -69,8 +68,8 @@ public final class UsbVpnService extends VpnService {
         try{config=ConnectionConfig.load(this);}catch(Exception error){stopSelf();return START_NOT_STICKY;}
         if(current!=null)current.close();
         NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        manager.createNotificationChannel(new NotificationChannel("usb", "USB connection", NotificationManager.IMPORTANCE_LOW));
-        startForeground(NOTICE, notification("Connecting over USB"));
+        manager.createNotificationChannel(new NotificationChannel("usb", getString(R.string.notification_channel_name), NotificationManager.IMPORTANCE_LOW));
+        startForeground(NOTICE, notification(getString(R.string.notification_connecting)));
         getSharedPreferences("status", MODE_PRIVATE).edit().putString("state", "connecting").remove("last_error").apply();
         Session session = new Session(config);
         current = session;
@@ -83,7 +82,11 @@ public final class UsbVpnService extends VpnService {
     private void finishStop(int startId) {
         if (!stopSelfResult(startId)) return;
         current = null;
-        getSharedPreferences("status", MODE_PRIVATE).edit().putString("state", "disconnected").apply();
+        android.content.SharedPreferences status = getSharedPreferences("status", MODE_PRIVATE);
+        // A setup error outlives a stop; only a real session state becomes disconnected.
+        if (!"configuration_error".equals(status.getString("state", ""))) {
+            status.edit().putString("state", "disconnected").apply();
+        }
         handler.removeCallbacks(refresh);
         stopForeground(STOP_FOREGROUND_REMOVE);
     }
@@ -93,7 +96,7 @@ public final class UsbVpnService extends VpnService {
         PendingIntent action = PendingIntent.getService(this, 0, stop, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         return new Notification.Builder(this, "usb").setContentTitle(getApplicationInfo().loadLabel(getPackageManager()))
             .setContentText(text).setSmallIcon(android.R.drawable.stat_sys_upload_done)
-            .setOngoing(true).addAction(new Notification.Action.Builder(null, "Disconnect", action).build()).build();
+            .setOngoing(true).addAction(new Notification.Action.Builder(null, getString(R.string.notification_disconnect), action).build()).build();
     }
 
     private void runSession(Session session, int startId) {
@@ -226,7 +229,10 @@ public final class UsbVpnService extends VpnService {
         Session session = current;
         current = null;
         if (session != null) session.close();
-        getSharedPreferences("status", MODE_PRIVATE).edit().putString("state", "disconnected").apply();
+        android.content.SharedPreferences status = getSharedPreferences("status", MODE_PRIVATE);
+        if (!"configuration_error".equals(status.getString("state", ""))) {
+            status.edit().putString("state", "disconnected").apply();
+        }
         handler.removeCallbacks(refresh);
         stopForeground(STOP_FOREGROUND_REMOVE);
         super.onDestroy();

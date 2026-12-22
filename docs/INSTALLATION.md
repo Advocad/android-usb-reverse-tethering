@@ -31,6 +31,8 @@ For the portable package, choose **Extract all**, keep all extracted files toget
 
 Use **Setup help** in the app whenever you want to reopen the setup assistant. The same guide is included offline as `START-HERE.html`.
 
+Use **Tab** and **Shift+Tab** to move between controls and **Space** to activate a focused button. For high contrast, turn on a Windows contrast theme before opening USB Relay.
+
 ## 3. Make Google platform tools available
 
 ADB is Google's tool for talking to an authorized Android device. Choose one option:
@@ -69,6 +71,8 @@ An APK with another signing key is not silently replaced. A phone whose saved id
 ## 7. Approve the Android VPN
 
 The phone opens **USB Relay**. Tap **Connect securely**, then accept Android's **Connection request / VPN** prompt. This grants the app permission to route the phone's traffic through USB.
+
+The Android app shows the current connection status and a next step. If a connection fails, check the USB cable and that USB Relay is open on the computer before you retry.
 
 Android normally permits one VPN per profile. USB Relay replaces another active phone VPN; stop the other VPN first if you need to preserve its connection. You do not need to enable browser-based Install unknown apps for the normal automatic ADB installation.
 

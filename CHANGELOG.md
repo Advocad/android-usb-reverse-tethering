@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use the Android and Windows apps in Turkish. Both follow the system language and use English for any other language.
+- On Android, see what to do next at each connection stage. The app supports larger text and uses larger, labeled touch targets.
 - Connect and reconnect while another app is pinned to the phone screen. The companion is now started in the background instead of through an activity, which Android refused with an "unpin this app" message on every retry.
 - On Windows, use a newly saved ADB path for device discovery and later connections without restarting. An existing session releases its mapping with the ADB executable that opened it.
 - Require LAN access for carrier NAT addresses (`100.64.0.0/10`), including Tailscale destinations and DNS resolvers in that range. Refresh the PC's own addresses during sessions to block new flows to newly assigned interfaces.
@@ -9,6 +11,7 @@
 - Start and stop the Android companion without waiting for the transient provisioning activity to draw, improving repeated connections on affected phones.
 - Coordinate Windows daemon shutdown with command writes and distinguish Android force-stop from other connection errors.
 - Build with Go 1.27.5, which fixes four standard library vulnerabilities.
+- On Windows, use clearer connection and setup guidance, screen-reader labels, keyboard focus indicators, and Windows contrast themes.
 
 ## 0.5.0-alpha.2
 
