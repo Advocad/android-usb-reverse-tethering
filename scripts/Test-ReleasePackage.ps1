@@ -26,6 +26,7 @@ foreach($required in @('UsbRelay.exe','usb-relayd.exe','usb-transfer-lab.apk','c
 foreach($name in $names) {
  if ($name -match '(^|/)(\.local|\.git|progress\.md|desktop-plan\.md)(/|$)' -or $name -match '\.(jks|keystore|dpapi|pfx|p12)$' -or $name -match '(^|/)(adb\.exe|AdbWinApi\.dll|AdbWinUsbApi\.dll)$') {throw "Forbidden release payload: $name"}
 }
+if ([IO.File]::ReadAllText((Join-Path $Artifacts 'SHA256SUMS.txt')).Contains("`r")) {throw 'SHA256SUMS.txt must use LF line endings'}
 $checksummed=@(foreach($line in Get-Content -LiteralPath (Join-Path $Artifacts 'SHA256SUMS.txt')) {
  if ($line -cnotmatch '^([a-f0-9]{64})  ([A-Za-z0-9._-]+)$') {throw ('Invalid checksum line length: '+$line.Length+' content: '+$line)}
  $name=$Matches[2]
