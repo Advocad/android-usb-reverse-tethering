@@ -25,7 +25,8 @@ for name in files:
     if not name.startswith('third_party/'):
         if re.search(r'\b[A-Z]:[/\\]Users[/\\](?!Public\b|Default\b)[^/\\\s]+',text,re.I):failures.append('Personal Windows home path: '+name)
         if re.search(r'[A-Z0-9._%+-]+@(?:gmail|hotmail|outlook|icloud)\.com',text,re.I):failures.append('Personal email: '+name)
-        if any(character in text for character in '\u011f\u011e\u0131\u0130\u015f\u015e'):failures.append('Non-English Turkish text: '+name)
+        # The Android Turkish translation is the one file where Turkish text is expected.
+        if name!='android/res/values-tr/strings.xml' and any(character in text for character in '\u011f\u011e\u0131\u0130\u015f\u015e'):failures.append('Non-English Turkish text: '+name)
     if name.startswith(('docs/','site/')) or name=='README.md':
         if re.search(r'(?i)\b(?:test[ _-]?id|device[ _-]?serial|phone[ _-]?serial)\s*[:=]?\s*[A-Za-z0-9]{8,}',text):failures.append('Session/device identifier in public documentation: '+name)
         if re.search(r'\bSM-S[0-9]{3}[A-Z]?\b',text):failures.append('Device-specific model in public documentation: '+name)

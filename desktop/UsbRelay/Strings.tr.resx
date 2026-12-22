@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="AppTitle" xml:space="preserve"><value>USB Relay</value></data>
+  <data name="BrandShort" xml:space="preserve"><value>USB</value></data>
+  <data name="BrandRelay" xml:space="preserve"><value>R E L A Y</value></data>
+  <data name="Tagline" xml:space="preserve"><value>Daha yakın bir bağlantı.</value></data>
+  <data name="VersionLabel" xml:space="preserve"><value>USB Relay 0.5.0-alpha.2</value></data>
+  <data name="LocalBadge" xml:space="preserve"><value>●  YEREL · BULUT YOK</value></data>
+  <data name="PreviewTitle" xml:space="preserve"><value>USB Relay · Sentetik arayüz önizlemesi</value></data>
+
+  <data name="NavConnection" xml:space="preserve"><value>Bağlantı</value></data>
+  <data name="NavDevices" xml:space="preserve"><value>Cihazlarınız</value></data>
+  <data name="NavPreferences" xml:space="preserve"><value>Tercihler</value></data>
+  <data name="NavSecurity" xml:space="preserve"><value>Güvenlik</value></data>
+  <data name="SetupHelp" xml:space="preserve"><value>Kurulum yardımı</value></data>
+
+  <data name="ConnectionHeading" xml:space="preserve"><value>Telefonunuz. İnternetiniz.</value></data>
+  <data name="ConnectionSubtitle" xml:space="preserve"><value>Bilgisayarınız ile Android arasında, USB üzerinden özel bir bağlantı.</value></data>
+  <data name="StatusGettingReady" xml:space="preserve"><value>HAZIRLANIYOR</value></data>
+  <data name="StatusUnavailable" xml:space="preserve"><value>KULLANILAMIYOR</value></data>
+  <data name="HeroReady" xml:space="preserve"><value>Bağlanmaya hazır</value></data>
+  <data name="HeroLookingForPhone" xml:space="preserve"><value>USB ile bağlı telefon aranıyor…</value></data>
+  <data name="HeroConnected" xml:space="preserve"><value>Bağlandı. Size özel.</value></data>
+  <data name="HeroSwitching" xml:space="preserve"><value>İnternet yönü değiştiriliyor</value></data>
+  <data name="HeroPhoneSharing" xml:space="preserve"><value>Telefon → Bilgisayar</value></data>
+  <data name="HeroReconnecting" xml:space="preserve"><value>Bağlantıyı yeniden kuracağız.</value></data>
+  <data name="HeroWaitingForPhone" xml:space="preserve"><value>Telefonunuzda hızlı bir kontrol</value></data>
+  <data name="HeroAttention" xml:space="preserve"><value>Bağlantı yöneticisi dikkat gerektiriyor</value></data>
+  <data name="DeviceSelectorName" xml:space="preserve"><value>USB ile bağlı telefon</value></data>
+  <data name="DeviceSelectorHelp" xml:space="preserve"><value>USB ile bağlı Android telefonunu seçin</value></data>
+  <data name="ConnectSecurely" xml:space="preserve"><value>Güvenli bağlan</value></data>
+  <data name="ConnectHelp" xml:space="preserve"><value>Bağlandıktan sonra telefondaki VPN istemini onaylayın</value></data>
+  <data name="TrustAndConnect" xml:space="preserve"><value>Güven ve bağlan</value></data>
+  <data name="Disconnect" xml:space="preserve"><value>Bağlantıyı kes</value></data>
+  <data name="UsePhoneInternet" xml:space="preserve"><value>Telefonun internetini kullan</value></data>
+  <data name="UsePcInternet" xml:space="preserve"><value>Bilgisayarın internetini kullan</value></data>
+
+  <data name="DownloadLabel" xml:space="preserve"><value>İNDİRME</value></data>
+  <data name="UploadLabel" xml:space="preserve"><value>YÜKLEME</value></data>
+  <data name="ConnectedForLabel" xml:space="preserve"><value>BAĞLANTI SÜRESİ</value></data>
+  <data name="RatePlaceholder" xml:space="preserve"><value>0,0</value></data>
+  <data name="RateUnit" xml:space="preserve"><value> Mbps</value></data>
+  <data name="DownloadTotalInitial" xml:space="preserve"><value>0 B alındı</value></data>
+  <data name="UploadTotalInitial" xml:space="preserve"><value>0 B gönderildi</value></data>
+  <data name="UptimePlaceholder" xml:space="preserve"><value>—</value></data>
+  <data name="EncryptionIdle" xml:space="preserve"><value>Bağlandığında TLS 1.3</value></data>
+  <data name="EncryptionConnected" xml:space="preserve"><value>TLS 1.3 · Eşleştirilmiş telefon</value></data>
+  <data name="EncryptionPhoneSharing" xml:space="preserve"><value>Android USB bağlantı paylaşımı</value></data>
+  <data name="DownloadTotalFormat" xml:space="preserve"><value>{0} alındı</value></data>
+  <data name="UploadTotalFormat" xml:space="preserve"><value>{0} gönderildi</value></data>
+  <data name="QueueRejectionsFormat" xml:space="preserve"><value>Kuyruk reddi: {0}</value></data>
+  <data name="QueueRejectionsInitial" xml:space="preserve"><value>Kuyruk reddi: 0</value></data>
+  <data name="LiveTraffic" xml:space="preserve"><value>Canlı trafik</value></data>
+  <data name="Last30Seconds" xml:space="preserve"><value>Son 30 saniye</value></data>
+  <data name="ChartLegend" xml:space="preserve"><value>● İndirme       ● Yükleme</value></data>
+  <data name="ConnectionFootnote" xml:space="preserve"><value>Yalnızca güvendiğiniz telefonlar otomatik olarak yeniden bağlanabilir. İlk kullanımda Android'in VPN onayı gerekir.</value></data>
+
+  <data name="FirstRunGuidance" xml:space="preserve"><value>Telefon listede yok mu? Veri aktarımını destekleyen bir USB kablosu bağlayın, telefonun kilidini açın, USB hata ayıklamaya izin verin, ardından {0} düğmesini seçin.</value></data>
+  <data name="AttentionGuidance" xml:space="preserve"><value>USB Relay, bağlantı yöneticisine ulaşamıyor. Sistem tepsisindeki simgeden USB Relay'den çıkın, sonra yeniden açın.</value></data>
+  <data name="WaitingGuidance" xml:space="preserve"><value>Telefonun kilidini açın, USB Relay bağlantısını ve VPN istemini onaylayın.</value></data>
+  <data name="ReconnectingGuidance" xml:space="preserve"><value>USB kablosunu yeniden bağlayın veya telefonun kilidini açın. Güvenilen bir telefon otomatik olarak yeniden bağlanır.</value></data>
+  <data name="SwitchingGuidance" xml:space="preserve"><value>Yön değişirken telefonun kilidini açık, kabloyu bağlı tutun.</value></data>
+  <data name="PhoneSharingGuidance" xml:space="preserve"><value>Telefon, internetini USB üzerinden paylaşıyor. Bilgisayarın internetini yeniden kullanmak için {0} düğmesini seçin.</value></data>
+  <data name="HeroAdbUnavailable" xml:space="preserve"><value>Android platform araçları kullanılamıyor</value></data>
+  <data name="AdbUnavailableGuidance" xml:space="preserve"><value>ADB bulunamadı veya başlatılamadı. Tercihler'de Android platform araçları bölümünü açıp adb.exe yolunu kontrol edin veya platform araçlarını yükleyin.</value></data>
+  <data name="HeroSecurityError" xml:space="preserve"><value>Telefonun kimliği değişti</value></data>
+  <data name="SecurityErrorGuidance" xml:space="preserve"><value>Bunun gerçekten telefonunuz olduğunu kontrol edin. Cihazlarınız bölümünden telefonunuzu unutun, sonra yeniden eşleştirin. Bu uyarıyı asla yok saymayın.</value></data>
+  <data name="HeroApprovalRequired" xml:space="preserve"><value>Telefonunuzda onay gerekiyor</value></data>
+  <data name="ApprovalRequiredGuidance" xml:space="preserve"><value>Telefonda USB Relay'i açıp VPN istemini onaylayın, sonra bağlanma düğmesini yeniden seçin.</value></data>
+  <data name="HeroError" xml:space="preserve"><value>Bir sorun oluştu</value></data>
+  <data name="ErrorGuidance" xml:space="preserve"><value>USB kablosunu kontrol edin, USB hata ayıklamanın açık olduğundan emin olun ve yeniden bağlanın.</value></data>
+  <data name="HeroConnecting" xml:space="preserve"><value>Güvenli bir şekilde bağlanılıyor</value></data>
+  <data name="ConnectingGuidance" xml:space="preserve"><value>Telefonun kilidini açık tutun ve telefondaki istemleri onaylayın.</value></data>
+
+  <data name="DevicesSubtitle" xml:space="preserve"><value>Bir kez eşleştirin. Yeniden bağlanma yalnızca kayıtlı telefon kimliği eşleştiğinde gerçekleşir.</value></data>
+  <data name="Forget" xml:space="preserve"><value>Unut</value></data>
+  <data name="ForgetFormat" xml:space="preserve"><value>{0} telefonunu unut</value></data>
+  <data name="NoPairedPhones" xml:space="preserve"><value>Henüz eşleştirilmiş telefon yok. Bir telefon bağlayın ve Güven ve bağlan düğmesini seçin.</value></data>
+  <data name="ForgetPrompt" xml:space="preserve"><value>Bu telefonu unutup etkin bağlantıyı durdurmak istiyor musunuz?</value></data>
+  <data name="ForgetTitle" xml:space="preserve"><value>Telefonu unut</value></data>
+  <data name="PairPrompt" xml:space="preserve"><value>{0} telefonuna güvenip otomatik olarak yeniden bağlanmasına izin verilsin mi?
+
+Yalnızca bu, bağladığınız telefon ise devam edin. Telefonun kriptografik kimliği, doğrulamadan sonra kaydedilecektir.</value></data>
+  <data name="PairTitle" xml:space="preserve"><value>Bu telefonu eşleştir</value></data>
+
+  <data name="SettingsHeading" xml:space="preserve"><value>Kendinize göre ayarlayın</value></data>
+  <data name="SettingsSubtitle" xml:space="preserve"><value>Değişiklikler kaydedildikten sonra geçerli olur. Ağ değişiklikleri sonraki bağlantıya uygulanır.</value></data>
+  <data name="EverydayConvenience" xml:space="preserve"><value>Günlük kolaylık</value></data>
+  <data name="StartWithWindows" xml:space="preserve"><value>Windows ile başlat</value></data>
+  <data name="StartWithWindowsHelp" xml:space="preserve"><value>Windows'ta oturum açtıktan sonra otomatik olarak başlatılır. Yönetici hakları gerekmez.</value></data>
+  <data name="StartMinimized" xml:space="preserve"><value>Sistem tepsisine küçültülmüş olarak başlat</value></data>
+  <data name="StartMinimizedHelp" xml:space="preserve"><value>Pencere gösterilmeden açılır. Geri getirmek için sistem tepsisi simgesine çift tıklayın.</value></data>
+  <data name="AutoConnect" xml:space="preserve"><value>Güvenilen telefonlara otomatik bağlan</value></data>
+  <data name="MinimizeToTray" xml:space="preserve"><value>Sistem tepsisine küçült</value></data>
+  <data name="CloseToTray" xml:space="preserve"><value>Pencereyi kapattığımda sistem tepsisinde çalışmayı sürdür</value></data>
+  <data name="NetworkAccess" xml:space="preserve"><value>Ağ erişimi</value></data>
+  <data name="AllowLan" xml:space="preserve"><value>Yerel ağımdaki diğer cihazlara erişime izin ver</value></data>
+  <data name="AllowLanHelp" xml:space="preserve"><value>LAN erişimine izin vermek, Tailscale dahil operatör NAT adreslerine (100.64.0.0/10) de izin verir. Bilgisayarın kendisine erişim engellenmeye devam eder.</value></data>
+  <data name="DnsLabel" xml:space="preserve"><value>DNS sunucusu (IPv4)</value></data>
+  <data name="PlatformToolsHeading" xml:space="preserve"><value>Android platform araçları</value></data>
+  <data name="PlatformToolsHelp" xml:space="preserve"><value>USB Relay, ADB'yi otomatik olarak bulabilir. Yeni bağlantılarda belirli bir ADB kullanmak için yolunu kaydedin; yeniden başlatmanız gerekmez.</value></data>
+  <data name="AdbPathLabel" xml:space="preserve"><value>ADB yürütülebilir dosya yolu</value></data>
+  <data name="Browse" xml:space="preserve"><value>Göz at…</value></data>
+  <data name="SavePreferences" xml:space="preserve"><value>Tercihleri kaydet</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>Kaydedilmemiş değişiklikler</value></data>
+  <data name="PreferencesSaved" xml:space="preserve"><value>Tercihler kaydedildi</value></data>
+  <data name="PreferencesErrorTitle" xml:space="preserve"><value>Tercihler kaydedilemedi</value></data>
+
+  <data name="SecurityHeading" xml:space="preserve"><value>Gizlilik odaklı tasarım</value></data>
+  <data name="SecuritySubtitle" xml:space="preserve"><value>Açık korumalar. Gizli sürücü veya ağ değişiklikleri yok.</value></data>
+  <data name="SecurityTlsHeading" xml:space="preserve"><value>TLS 1.3 · Karşılıklı kimlik doğrulama</value></data>
+  <data name="SecurityTlsBody" xml:space="preserve"><value>Her iki uç da sabitlenmiş bir kimliği doğrular. Bilinmeyen telefonların eşleştirilmesi gerekir; değişen anahtarlar sessizce güvenilir hale gelmez.</value></data>
+  <data name="FingerprintLabel" xml:space="preserve"><value>Bu bilgisayarın genel parmak izi</value></data>
+  <data name="CopyFingerprint" xml:space="preserve"><value>Genel parmak izini kopyala</value></data>
+  <data name="KeysProtectedHeading" xml:space="preserve"><value>Anahtarlar korumalı kalır</value></data>
+  <data name="KeysProtectedBody" xml:space="preserve"><value>Windows kimliği ve eşleştirmeler: kullanıcıya özel DPAPI.
+Telefonun imzalama anahtarı: dışa aktarılamayan Android Keystore.
+Kontrol kanalı: ana sürece ait yerel süreç kanalları.
+Tanılama bilgilerinde trafik içeriği, hedefler veya gizli bilgiler yer almaz.</value></data>
+  <data name="SecurityFooter" xml:space="preserve"><value>Başka bağlantıya geçişi kesin olarak önlemek için Android'de Her zaman açık VPN'i ve VPN olmadan bağlantıları engelle seçeneğini açın. Bu geliştirme sürümü bağımsız bir güvenlik denetiminden geçmemiştir ve Windows kod imzası taşımaz.</value></data>
+  <data name="Copyright" xml:space="preserve"><value>Telif hakkı 2026 USB Relay katkıda bulunanları. Yalnızca GNU GPL sürüm 3 kapsamında özgür yazılım. Hiçbir garanti verilmez.</value></data>
+  <data name="ViewLicense" xml:space="preserve"><value>Lisansı görüntüle</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>Kaynak kod</value></data>
+  <data name="CopyDiagnostics" xml:space="preserve"><value>Güvenli tanılama bilgilerini kopyala</value></data>
+  <data name="DiagnosticsFormat" xml:space="preserve"><value>{0}
+Durum: {1}
+Şifreleme: TLS 1.3 karşılıklı kimlik doğrulama
+Etkin akışlar: {2}
+Kuyruk reddi: {3}
+Bağlı telefonlar: {4}
+Trafik ve cihaz tanımlayıcıları hariç tutulmuştur.</value></data>
+  <data name="SizeGiB" xml:space="preserve"><value>{0:F2} GiB</value></data>
+  <data name="SizeMiB" xml:space="preserve"><value>{0:F1} MiB</value></data>
+  <data name="SizeKiB" xml:space="preserve"><value>{0:F1} KiB</value></data>
+  <data name="SizeBytes" xml:space="preserve"><value>{0} B</value></data>
+
+  <data name="TrayTitle" xml:space="preserve"><value>USB Relay · Özel USB İnterneti</value></data>
+  <data name="TrayOpen" xml:space="preserve"><value>USB Relay'i aç</value></data>
+  <data name="TrayExit" xml:space="preserve"><value>Çıkış</value></data>
+  <data name="TrayBalloonTitle" xml:space="preserve"><value>USB Relay hâlâ çalışıyor</value></data>
+  <data name="TrayBalloonBody" xml:space="preserve"><value>Yeniden bağlanmak, tercihleri değiştirmek veya çıkmak için sistem tepsisi simgesini açın.</value></data>
+  <data name="TrayStateFormat" xml:space="preserve"><value>USB Relay · {0}</value></data>
+  <data name="StartErrorTitle" xml:space="preserve"><value>USB Relay başlatılamadı</value></data>
+  <data name="AdbFilter" xml:space="preserve"><value>Android Debug Bridge|adb.exe</value></data>
+  <data name="AdbDialogTitle" xml:space="preserve"><value>adb.exe dosyasını seç</value></data>
+
+  <data name="StateStarting" xml:space="preserve"><value>BAŞLATILIYOR</value></data>
+  <data name="StateDisconnected" xml:space="preserve"><value>BAĞLI DEĞİL</value></data>
+  <data name="StateConnecting" xml:space="preserve"><value>BAĞLANIYOR</value></data>
+  <data name="StateWaitingForPhone" xml:space="preserve"><value>TELEFON BEKLENİYOR</value></data>
+  <data name="StateConnected" xml:space="preserve"><value>BAĞLI</value></data>
+  <data name="StateReconnecting" xml:space="preserve"><value>YENİDEN BAĞLANIYOR</value></data>
+  <data name="StateSwitching" xml:space="preserve"><value>YÖN DEĞİŞTİRİLİYOR</value></data>
+  <data name="StatePhoneSharing" xml:space="preserve"><value>TELEFON PAYLAŞIYOR</value></data>
+  <data name="StateApprovalRequired" xml:space="preserve"><value>ONAY GEREKLİ</value></data>
+  <data name="StateSecurityError" xml:space="preserve"><value>GÜVENLİK HATASI</value></data>
+  <data name="StateAdbUnavailable" xml:space="preserve"><value>ADB KULLANILAMIYOR</value></data>
+  <data name="StateError" xml:space="preserve"><value>HATA</value></data>
+  <data name="DeviceDefaultModel" xml:space="preserve"><value>Android telefon</value></data>
+  <data name="DevicePaired" xml:space="preserve"><value>Eşleştirilmiş</value></data>
+  <data name="DeviceNotPaired" xml:space="preserve"><value>Eşleştirilmemiş</value></data>
+  <data name="DeviceUnauthorized" xml:space="preserve"><value>Yetkilendirilmemiş</value></data>
+  <data name="DeviceOffline" xml:space="preserve"><value>Çevrimdışı</value></data>
+  <data name="TrustedKeyFormat" xml:space="preserve"><value>Anahtar  {0} … {1}</value></data>
+  <data name="TrustedKeyUnavailable" xml:space="preserve"><value>Anahtar kullanılamıyor</value></data>
+  <data name="TrustedPairedFormat" xml:space="preserve"><value>Eşleştirildi: {0}</value></data>
+  <data name="SnapshotStartingMessage" xml:space="preserve"><value>Özel bağlantı yöneticisi başlatılıyor</value></data>
+  <data name="ManagerConnectPhone" xml:space="preserve"><value>Başlamak için USB üzerinden bir telefon bağlayın</value></data>
+  <data name="ManagerSelectUsbPhone" xml:space="preserve"><value>Bağlanmak için USB ile bağlı bir telefon seçin</value></data>
+  <data name="ManagerUsbDisconnectedWaiting" xml:space="preserve"><value>USB bağlantısı kesildi; güvenilen telefon bekleniyor</value></data>
+  <data name="ManagerPhoneDidNotReturn" xml:space="preserve"><value>Telefon yeniden bağlanmadı. USB ile yeniden bağlayıp Güvenli bağlan düğmesini seçin.</value></data>
+  <data name="ManagerWaitingForTrustedPhone" xml:space="preserve"><value>Güvenilen bir USB telefonu bekleniyor</value></data>
+  <data name="ManagerPreparingEncryptedConnection" xml:space="preserve"><value>Şifreli USB bağlantısı hazırlanıyor</value></data>
+  <data name="ManagerSelectPhoneToConnect" xml:space="preserve"><value>Bağlanmak için bir telefon seçin</value></data>
+  <data name="ManagerDisconnectedFromPhone" xml:space="preserve"><value>Telefonla bağlantı kesildi</value></data>
+  <data name="ManagerPhoneIdentityChanged" xml:space="preserve"><value>Telefonun kimliği değişti. Telefonu doğrulayın, sonra unutup yeniden eşleştirin.</value></data>
+  <data name="ManagerDisconnected" xml:space="preserve"><value>Bağlantı kesildi</value></data>
+  <data name="ManagerPhoneDidNotConnect" xml:space="preserve"><value>Telefon bağlanmadı. Telefonda USB Relay'i açın ve VPN'i onaylayın, sonra yeniden bağlanın.</value></data>
+  <data name="ManagerConnectionInterrupted" xml:space="preserve"><value>Bağlantı kesintiye uğradı. Güvenilen telefon yeniden deneniyor.</value></data>
+  <data name="ManagerPhoneDidNotConnectIfPrompted" xml:space="preserve"><value>Telefon bağlanmadı. Telefonda USB Relay'i açın ve istenirse VPN'i onaylayın.</value></data>
+  <data name="ManagerApproveVpnOnPhone" xml:space="preserve"><value>İstenirse telefonunuzdaki VPN'i onaylayın</value></data>
+  <data name="ManagerPhoneUsingPcInternet" xml:space="preserve"><value>Telefonunuz bu bilgisayarın internetini kullanıyor</value></data>
+  <data name="ManagerCheckingPhoneShare" xml:space="preserve"><value>Bu telefonun USB paylaşım modu kontrol ediliyor</value></data>
+  <data name="ManagerSwitchingToPhoneConnection" xml:space="preserve"><value>Windows, telefonun USB bağlantısına geçiyor</value></data>
+  <data name="ManagerUsbSharingCannotStart" xml:space="preserve"><value>USB paylaşımı bu telefonun geçerli USB modunda başlatılamıyor. Eşleştirilmiş telefonu doğrudan USB ile bağlayın.</value></data>
+  <data name="ManagerCouldNotSavePreviousUsbMode" xml:space="preserve"><value>Önceki USB modu kaydedilemedi</value></data>
+  <data name="ManagerPhoneCouldNotStartSharing" xml:space="preserve"><value>Bu telefon USB paylaşımını başlatamadı</value></data>
+  <data name="ManagerReconnectOrTurnOffTethering" xml:space="preserve"><value>Telefonu yeniden bağlayın veya Android'de USB bağlantı paylaşımını kapatın, sonra Bilgisayarın internetini kullan düğmesini seçin.</value></data>
+  <data name="ManagerPhoneInternetWorksPrefersOther" xml:space="preserve"><value>Telefonun interneti USB üzerinden çalışıyor. Windows hâlâ başka bir bağlantıyı tercih ediyor. Telefonu kullanmak için Windows'ta o bağlantıyı kesin.</value></data>
+  <data name="ManagerInternetVerifiedThroughPhone" xml:space="preserve"><value>İnternet, telefonun USB bağlantısı üzerinden doğrulandı</value></data>
+  <data name="ManagerUsbSharingOnUnverified" xml:space="preserve"><value>USB paylaşımı açık. Windows, telefon üzerinden interneti doğrulayamadı. Veri bağlantısını kontrol edin.</value></data>
+  <data name="ManagerRestoringPreviousUsbMode" xml:space="preserve"><value>Telefonun önceki USB modu geri yükleniyor</value></data>
+  <data name="ManagerReconnectPhoneTryPcInternet" xml:space="preserve"><value>Bu telefonu USB üzerinden yeniden bağlayın, sonra Bilgisayarın internetini kullan düğmesini yeniden seçin.</value></data>
+  <data name="ManagerConnectingPhoneToComputer" xml:space="preserve"><value>Telefon bu bilgisayara bağlanıyor</value></data>
+  <data name="ManagerUsbModeRestoredNotSaved" xml:space="preserve"><value>USB modu geri yüklendi ancak değişiklik kaydedilemedi. Bilgisayarın internetini kullan düğmesini yeniden seçin.</value></data>
+  <data name="ManagerPhoneSharingOverUsb" xml:space="preserve"><value>Bu telefon bağlantısını USB üzerinden paylaşıyor</value></data>
+  <data name="ManagerUsbSharingEnded" xml:space="preserve"><value>USB paylaşımı sona erdi</value></data>
+  <data name="ManagerCouldNotOpenLocalEndpoint" xml:space="preserve"><value>Yerel USB uç noktası açılamadı</value></data>
+  <data name="ManagerCouldNotGenerateSecureSession" xml:space="preserve"><value>Güvenli bir oturum oluşturulamadı</value></data>
+  <data name="ManagerCouldNotSavePairingSecurely" xml:space="preserve"><value>Bu eşleştirme güvenle kaydedilemedi</value></data>
+
+  <data name="SetupTitle" xml:space="preserve"><value>USB Relay · Kurulum</value></data>
+  <data name="SetupHeading" xml:space="preserve"><value>Birkaç adımda bağlanın</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Bu Windows bilgisayarının internetini USB üzerinden Android telefonunuzla paylaşın. Root veya Wi-Fi erişim noktası gerekmez.</value></data>
+  <data name="SetupStep1Heading" xml:space="preserve"><value>1 · Bu bilgisayarı hazırlayın</value></data>
+  <data name="SetupToolsDetected" xml:space="preserve"><value>Google platform araçları algılandı. Telefon adımlarına devam edebilirsiniz.</value></data>
+  <data name="SetupToolsNeeded" xml:space="preserve"><value>Telefonunuza ulaşmak için ADB gereklidir. Doğrulanmış Google araçlarını aşağıdan indirin veya kendi adb.exe dosyanızı Tercihler'den seçin.</value></data>
+  <data name="SetupConsent" xml:space="preserve"><value>Bu indirme için Android SDK şartlarını okudum ve kabul ediyorum.</value></data>
+  <data name="SetupReadTerms" xml:space="preserve"><value>Google'ın SDK şartlarını oku</value></data>
+  <data name="SetupDownloadTools" xml:space="preserve"><value>Google platform araçlarını indir</value></data>
+  <data name="SetupDownloadNote" xml:space="preserve"><value>Doğrudan Google'dan indirilir, sabitlenmiş bir SHA-256 özetine karşı doğrulanır ve Windows hesabınız için yüklenir. Bu projenin indirme paketine dahil değildir.</value></data>
+  <data name="SetupStep2Heading" xml:space="preserve"><value>2 · Android telefonunuzu hazırlayın</value></data>
+  <data name="SetupPhoneInstructions" xml:space="preserve"><value>Ayarlar → Telefon hakkında → Derleme numarası yolunu izleyin ve Derleme numarasına yedi kez dokunun. Samsung'da Derleme numarası, Yazılım bilgileri altındadır. İstenirse telefon PIN'inizi girin. Ardından Geliştirici seçeneklerinde USB hata ayıklamayı açın.</value></data>
+  <data name="SetupStep3Heading" xml:space="preserve"><value>3 · Bağlanın ve yetkilendirin</value></data>
+  <data name="SetupConnectInstructions" xml:space="preserve"><value>Veri aktarımını destekleyen bir USB kablosu bağlayın, telefonun kilidini açın ve USB hata ayıklama izni istemini onaylayın. Yalnızca güvendiğiniz bir bilgisayarı yetkilendirin. USB Relay'de telefonunuzu seçin ve {0} düğmesine tıklayın.</value></data>
+  <data name="SetupStep4Heading" xml:space="preserve"><value>4 · Android'in VPN isteğini onaylayın</value></data>
+  <data name="SetupVpnInstructions" xml:space="preserve"><value>Telefonda USB Relay'i açın, {0} düğmesine dokunun ve Android'in VPN isteğini onaylayın. Bu işlem, etkin olan başka bir VPN'in yerini alır. Bu güvenlik istemleri otomatik olarak atlanamaz.</value></data>
+  <data name="SetupOpenGuide" xml:space="preserve"><value>Ayrıntılı çevrimdışı kılavuzu aç</value></data>
+  <data name="SetupDone" xml:space="preserve"><value>Bitti · cihazlarımı göster</value></data>
+  <data name="SetupConsentRequired" xml:space="preserve"><value>İndirmeden önce SDK şartlarını okuyun ve onay kutusunu işaretleyin. Kendi adb.exe dosyanızı da kullanabilirsiniz.</value></data>
+  <data name="SetupDownloading" xml:space="preserve"><value>Google'ın platform araçları indiriliyor ve doğrulanıyor…</value></data>
+  <data name="SetupToolsReady" xml:space="preserve"><value>Platform araçları hazır. Uygulama, yetkilendirilmiş USB telefonunuzu otomatik olarak algılayacaktır.</value></data>
+  <data name="SetupDownloadCancelled" xml:space="preserve"><value>İndirme iptal edildi. Yarım kalan araçlar yüklenmedi.</value></data>
+  <data name="SetupOpenFailed" xml:space="preserve"><value>Kılavuz veya web sitesi açılamadı. Uygulamayla birlikte gelen belgelere bakın.</value></data>
+  <data name="DownloadLegend" xml:space="preserve"><value>İndirme</value></data>
+  <data name="UploadLegend" xml:space="preserve"><value>Yükleme</value></data>
+  <data name="DeviceNotReadyGuidance" xml:space="preserve"><value>Telefonun kilidini açın, istenirse USB hata ayıklamaya izin verin veya USB kablosunu yeniden takın.</value></data>
+</root>

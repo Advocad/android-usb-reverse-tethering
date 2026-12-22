@@ -40,6 +40,10 @@ public partial class MainWindow : Window
     }
     public void Apply(Snapshot snapshot)
     {
+        foreach (var device in snapshot.Devices)
+            device.Model = UiText.DisplayModel(device.Model);
+        foreach (var phone in snapshot.Trusted)
+            phone.Model = UiText.DisplayModel(phone.Model);
         current = snapshot;
         bool connected = snapshot.State == "connected";
         string? selected = (DeviceSelector.SelectedItem as Device)?.Serial;
@@ -139,8 +143,8 @@ public partial class MainWindow : Window
         string state = sharing && !current.PhoneSwitching ? "phone_sharing" : current.State;
         bool connected = state == "connected";
 
-        HeroMessage.Text = state == "phone_sharing" ? device!.PhoneSharingMessage : current.Message;
-        StatusText.Text = state.Replace('_', ' ').ToUpperInvariant();
+        HeroMessage.Text = UiText.ManagerMessage(state == "phone_sharing" ? device!.PhoneSharingMessage : current.Message);
+        StatusText.Text = UiText.GetStateBadge(state);
         StatusBadge.Background = (Brush)FindResource(connected ? "StatusConnectedSurface" : "StatusSurface");
         StatusText.Foreground = (Brush)FindResource(connected ? "StatusConnectedText" : "StatusText");
         HeroTitle.Text = state switch

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 namespace UsbRelayDesktop;
 
 public sealed class Settings
@@ -20,12 +21,12 @@ public sealed class Settings
 }
 public sealed class Device
 {
-    public string Serial { get; set; } = ""; public string Model { get; set; } = "Android phone"; public string State { get; set; } = ""; public bool Trusted
+    public string Serial { get; set; } = ""; public string Model { get; set; } = UiText.Get("DeviceDefaultModel"); public string State { get; set; } = ""; public bool Trusted
     {
         get; set;
     }
     public string PhoneSharingMessage { get; set; } = "";
-    public string Pin { get; set; } = ""; public string Display => $"{Model}   ·   {(State == "device" ? (Trusted ? "Paired" : "Not paired") : State)}";
+    public string Pin { get; set; } = ""; public string Display => $"{Model}   ·   {(State == "device" ? (Trusted ? UiText.Get("DevicePaired") : UiText.Get("DeviceNotPaired")) : State == "unauthorized" ? UiText.Get("DeviceUnauthorized") : State == "offline" ? UiText.Get("DeviceOffline") : State)}";
 }
 public sealed class Trusted
 {
@@ -33,7 +34,7 @@ public sealed class Trusted
     {
         get; set;
     }
-    public string ShortPin => Pin.Length >= 16 ? $"Key  {Pin[..8]} … {Pin[^8..]}" : "Key unavailable"; public string PairedLabel => $"Paired {PairedAt.ToLocalTime():d}";
+    public string ShortPin => Pin.Length >= 16 ? string.Format(CultureInfo.CurrentCulture, UiText.Get("TrustedKeyFormat"), Pin[..8], Pin[^8..]) : UiText.Get("TrustedKeyUnavailable"); public string PairedLabel => string.Format(CultureInfo.CurrentCulture, UiText.Get("TrustedPairedFormat"), PairedAt.ToLocalTime().ToString("d", CultureInfo.CurrentCulture));
 }
 public sealed class Snapshot
 {
@@ -41,7 +42,7 @@ public sealed class Snapshot
     {
         get; set;
     }
-    public string State { get; set; } = "starting"; public string Message { get; set; } = "Starting the private connection manager"; public List<Device> Devices { get; set; } = new(); public List<Trusted> Trusted { get; set; } = new(); public Settings Settings { get; set; } = new(); public string Serial { get; set; } = ""; public string HostPin { get; set; } = ""; public double DownloadMbps
+    public string State { get; set; } = "starting"; public string Message { get; set; } = UiText.Get("SnapshotStartingMessage"); public List<Device> Devices { get; set; } = new(); public List<Trusted> Trusted { get; set; } = new(); public Settings Settings { get; set; } = new(); public string Serial { get; set; } = ""; public string HostPin { get; set; } = ""; public double DownloadMbps
     {
         get; set;
     }

@@ -1,9 +1,12 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Globalization;
 using System.Linq;
 using System.Security.Principal;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -19,8 +22,6 @@ public partial class App : System.Windows.Application
     private Drawing.Icon? trayImage; private Backend? backend; private MainWindow? window; private bool exiting, trayTip;
     protected override async void OnStartup(StartupEventArgs e)
     {
-        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("en-US");
-        CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo("en-US");
         ApplyHighContrastPalette();
         base.OnStartup(e);
         if (e.Args.Contains("--self-test"))
@@ -159,7 +160,7 @@ public partial class App : System.Windows.Application
             disconnectItem.Enabled = !snapshot.PhoneSwitching && snapshot.Serial != "";
             if (tray != null)
             {
-                string label = string.Format(CultureInfo.CurrentCulture, UiText.Get("TrayStateFormat"), snapshot.State.Replace('_', ' '));
+                string label = string.Format(CultureInfo.CurrentCulture, UiText.Get("TrayStateFormat"), UiText.GetTrayState(snapshot.State));
                 tray.Text = label[..Math.Min(63, label.Length)];
             }
         };
@@ -252,6 +253,11 @@ public partial class App : System.Windows.Application
             Backend.VerifyAssets(AppContext.BaseDirectory);
             result["asset_hashes_verified"] = true;
             result["tampered_assets_rejected"] = TamperedAssetsAreRejected();
+            result["turkish_resources_complete"] = UiText.TurkishResourcesComplete();
+            result["unsupported_language_uses_english"] = UiText.UnsupportedLanguageUsesEnglish();
+            result["manager_message_lookup"] =
+                UiText.ManagerMessage("Your phone is using this computer's Internet") == UiText.Get("ManagerPhoneUsingPcInternet")
+                && UiText.ManagerMessage("Synthetic unknown manager text") == "Synthetic unknown manager text";
             var view = new MainWindow(null);
             window = view;
             MainWindow = view;
@@ -335,8 +341,103 @@ public static class UiText
             .Replace(".resources", "", StringComparison.Ordinal),
         typeof(UiText).Assembly);
 
+    // Reverse table built once: exact English manager text -> Manager* key.
+    private static readonly System.Collections.Generic.Dictionary<string, string> ManagerKeysByEnglishText = BuildManagerKeysByEnglishText();
+
+    private static System.Collections.Generic.Dictionary<string, string> BuildManagerKeysByEnglishText()
+    {
+        var table = new System.Collections.Generic.Dictionary<string, string>();
+        var neutral = Resources.GetResourceSet(CultureInfo.GetCultureInfo("en"), true, true);
+        if (neutral != null)
+        {
+            foreach (DictionaryEntry entry in neutral)
+            {
+                if (entry.Key is string key && key.StartsWith("Manager", StringComparison.Ordinal)
+                    && entry.Value is string text)
+                    table[text] = key;
+            }
+        }
+        return table;
+    }
+
     public static string Get(string key) =>
         Resources.GetString(key) ?? throw new InvalidOperationException("Missing UI string: " + key);
+
+    // The manager sends fixed English texts; show the localized resource for a
+    // known text and leave every other text (including errors built elsewhere) unchanged.
+    public static string ManagerMessage(string? text) =>
+        text is null ? "" : ManagerKeysByEnglishText.TryGetValue(text, out var key) ? Resources.GetString(key) ?? text : text;
+
+    // The manager's fallback model name is the neutral DeviceDefaultModel text.
+    public static string DisplayModel(string model) =>
+        string.Equals(model, Resources.GetString("DeviceDefaultModel", CultureInfo.GetCultureInfo("en")), StringComparison.Ordinal)
+            ? Get("DeviceDefaultModel")
+            : model;
+
+    // Badge strings are stored in upper case: uppercasing at runtime breaks the Turkish dotted I.
+    public static string GetStateBadge(string state)
+    {
+        if (string.IsNullOrEmpty(state))
+            return "";
+        string? text = StateKey(state) is string key ? Resources.GetString(key) : null;
+        return text ?? state.Replace('_', ' ').ToUpperInvariant();
+    }
+
+    public static string GetTrayState(string state)
+    {
+        if (string.IsNullOrEmpty(state))
+            return "";
+        return StateKey(state) is string key && Resources.GetString(key) is string text
+            ? text.ToLower(CultureInfo.CurrentUICulture)
+            : state.Replace('_', ' ');
+    }
+
+    public static bool TurkishResourcesComplete()
+    {
+        // The resource sets are cached by the ResourceManager; disposing them would close the shared sets.
+        // createIfNotExists loads the set; for tr, parents are not tried, so a missing Turkish set fails here.
+        var neutral = Resources.GetResourceSet(CultureInfo.GetCultureInfo("en"), true, true);
+        var turkish = Resources.GetResourceSet(CultureInfo.GetCultureInfo("tr"), true, false);
+        if (neutral == null || turkish == null)
+            return false;
+        foreach (DictionaryEntry entry in neutral)
+        {
+            if (entry.Key is not string key || entry.Value is not string neutralText)
+                continue;
+            if (turkish.GetObject(key) is not string turkishText)
+                return false;
+            // The version must not go stale in one language after a release bump.
+            if (key == "VersionLabel" && turkishText != neutralText)
+                return false;
+            if (!Placeholders(neutralText).SetEquals(Placeholders(turkishText)))
+                return false;
+        }
+        return true;
+    }
+
+    public static bool UnsupportedLanguageUsesEnglish() =>
+        Resources.GetString("Disconnect", CultureInfo.GetCultureInfo("fi"))
+            == Resources.GetString("Disconnect", CultureInfo.GetCultureInfo("en"));
+
+    private static HashSet<string> Placeholders(string text) =>
+        Regex.Matches(text, @"\{(\d+(?:,[^}:]+)?(?::[^}]+)?)\}").Select(m => m.Groups[1].Value).ToHashSet();
+
+    private static string? StateKey(string state) => state switch
+    {
+        "starting" => "StateStarting",
+        "disconnected" => "StateDisconnected",
+        "connecting" => "StateConnecting",
+        "waiting_for_phone" => "StateWaitingForPhone",
+        "connected" => "StateConnected",
+        "reconnecting" => "StateReconnecting",
+        "switching" => "StateSwitching",
+        "phone_sharing" => "StatePhoneSharing",
+        "approval_required" => "StateApprovalRequired",
+        "security_error" => "StateSecurityError",
+        "adb_unavailable" => "StateAdbUnavailable",
+        "error" => "StateError",
+        _ => null
+    };
 }
 
 public sealed class StringExtension : MarkupExtension

@@ -159,4 +159,83 @@ Traffic and device identifiers omitted.</value></data>
   <data name="StartErrorTitle" xml:space="preserve"><value>USB Relay could not start</value></data>
   <data name="AdbFilter" xml:space="preserve"><value>Android Debug Bridge|adb.exe</value></data>
   <data name="AdbDialogTitle" xml:space="preserve"><value>Choose adb.exe</value></data>
+
+  <data name="StateStarting" xml:space="preserve"><value>STARTING</value></data>
+  <data name="StateDisconnected" xml:space="preserve"><value>DISCONNECTED</value></data>
+  <data name="StateConnecting" xml:space="preserve"><value>CONNECTING</value></data>
+  <data name="StateWaitingForPhone" xml:space="preserve"><value>WAITING FOR PHONE</value></data>
+  <data name="StateConnected" xml:space="preserve"><value>CONNECTED</value></data>
+  <data name="StateReconnecting" xml:space="preserve"><value>RECONNECTING</value></data>
+  <data name="StateSwitching" xml:space="preserve"><value>SWITCHING</value></data>
+  <data name="StatePhoneSharing" xml:space="preserve"><value>PHONE SHARING</value></data>
+  <data name="StateApprovalRequired" xml:space="preserve"><value>APPROVAL REQUIRED</value></data>
+  <data name="StateSecurityError" xml:space="preserve"><value>SECURITY ERROR</value></data>
+  <data name="StateAdbUnavailable" xml:space="preserve"><value>ADB UNAVAILABLE</value></data>
+  <data name="StateError" xml:space="preserve"><value>ERROR</value></data>
+  <data name="DeviceDefaultModel" xml:space="preserve"><value>Android phone</value></data>
+  <data name="DevicePaired" xml:space="preserve"><value>Paired</value></data>
+  <data name="DeviceNotPaired" xml:space="preserve"><value>Not paired</value></data>
+  <data name="DeviceUnauthorized" xml:space="preserve"><value>Unauthorized</value></data>
+  <data name="DeviceOffline" xml:space="preserve"><value>Offline</value></data>
+  <data name="TrustedKeyFormat" xml:space="preserve"><value>Key  {0} … {1}</value></data>
+  <data name="TrustedKeyUnavailable" xml:space="preserve"><value>Key unavailable</value></data>
+  <data name="TrustedPairedFormat" xml:space="preserve"><value>Paired {0}</value></data>
+  <data name="SnapshotStartingMessage" xml:space="preserve"><value>Starting the private connection manager</value></data>
+  <data name="ManagerConnectPhone" xml:space="preserve"><value>Connect a phone over USB to begin</value></data>
+  <data name="ManagerSelectUsbPhone" xml:space="preserve"><value>Select a USB phone to connect</value></data>
+  <data name="ManagerUsbDisconnectedWaiting" xml:space="preserve"><value>USB disconnected; waiting for the trusted phone</value></data>
+  <data name="ManagerPhoneDidNotReturn" xml:space="preserve"><value>The phone did not return. Reconnect it over USB and choose Connect.</value></data>
+  <data name="ManagerWaitingForTrustedPhone" xml:space="preserve"><value>Waiting for a trusted USB phone</value></data>
+  <data name="ManagerPreparingEncryptedConnection" xml:space="preserve"><value>Preparing the encrypted USB connection</value></data>
+  <data name="ManagerSelectPhoneToConnect" xml:space="preserve"><value>Select a phone to connect</value></data>
+  <data name="ManagerDisconnectedFromPhone" xml:space="preserve"><value>Disconnected from the phone</value></data>
+  <data name="ManagerPhoneIdentityChanged" xml:space="preserve"><value>Phone identity changed. Verify the phone, then forget and pair it again.</value></data>
+  <data name="ManagerDisconnected" xml:space="preserve"><value>Disconnected</value></data>
+  <data name="ManagerPhoneDidNotConnect" xml:space="preserve"><value>Phone did not connect. Open USB Relay on the phone and approve the VPN, then connect again.</value></data>
+  <data name="ManagerConnectionInterrupted" xml:space="preserve"><value>Connection interrupted. Retrying the trusted phone.</value></data>
+  <data name="ManagerPhoneDidNotConnectIfPrompted" xml:space="preserve"><value>Phone did not connect. Open USB Relay on the phone and approve the VPN if prompted.</value></data>
+  <data name="ManagerApproveVpnOnPhone" xml:space="preserve"><value>Approve the VPN on your phone if prompted</value></data>
+  <data name="ManagerPhoneUsingPcInternet" xml:space="preserve"><value>Your phone is using this computer's Internet</value></data>
+  <data name="ManagerCheckingPhoneShare" xml:space="preserve"><value>Checking this phone's USB sharing mode</value></data>
+  <data name="ManagerSwitchingToPhoneConnection" xml:space="preserve"><value>Switching Windows to the phone's USB connection</value></data>
+  <data name="ManagerUsbSharingCannotStart" xml:space="preserve"><value>USB sharing cannot start in this phone's current USB mode. Connect the paired phone directly over USB.</value></data>
+  <data name="ManagerCouldNotSavePreviousUsbMode" xml:space="preserve"><value>Could not save the previous USB mode</value></data>
+  <data name="ManagerPhoneCouldNotStartSharing" xml:space="preserve"><value>This phone could not start USB sharing</value></data>
+  <data name="ManagerReconnectOrTurnOffTethering" xml:space="preserve"><value>Reconnect the phone or turn off USB tethering on Android, then choose Use PC internet</value></data>
+  <data name="ManagerPhoneInternetWorksPrefersOther" xml:space="preserve"><value>The phone's internet works over USB. Windows still prefers another connection. Disconnect it in Windows to use the phone.</value></data>
+  <data name="ManagerInternetVerifiedThroughPhone" xml:space="preserve"><value>Internet verified through the phone's USB connection</value></data>
+  <data name="ManagerUsbSharingOnUnverified" xml:space="preserve"><value>USB sharing is on. Windows could not verify internet through the phone. Check its data connection.</value></data>
+  <data name="ManagerRestoringPreviousUsbMode" xml:space="preserve"><value>Restoring the phone's previous USB mode</value></data>
+  <data name="ManagerReconnectPhoneTryPcInternet" xml:space="preserve"><value>Reconnect this phone over USB, then try Use PC internet again</value></data>
+  <data name="ManagerConnectingPhoneToComputer" xml:space="preserve"><value>Connecting the phone to this computer</value></data>
+  <data name="ManagerUsbModeRestoredNotSaved" xml:space="preserve"><value>USB mode was restored, but the change could not be saved. Try Use PC internet again.</value></data>
+  <data name="ManagerPhoneSharingOverUsb" xml:space="preserve"><value>This phone is sharing its connection over USB</value></data>
+  <data name="ManagerUsbSharingEnded" xml:space="preserve"><value>USB sharing ended</value></data>
+  <data name="ManagerCouldNotOpenLocalEndpoint" xml:space="preserve"><value>could not open a local USB endpoint</value></data>
+  <data name="ManagerCouldNotGenerateSecureSession" xml:space="preserve"><value>could not generate a secure session</value></data>
+  <data name="ManagerCouldNotSavePairingSecurely" xml:space="preserve"><value>could not save this pairing securely</value></data>
+
+  <data name="SetupTitle" xml:space="preserve"><value>USB Relay · Setup</value></data>
+  <data name="SetupHeading" xml:space="preserve"><value>Get connected in a few steps</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Share this Windows PC's internet with your Android phone over USB. No root or Wi-Fi hotspot is needed.</value></data>
+  <data name="SetupStep1Heading" xml:space="preserve"><value>1 · Prepare this computer</value></data>
+  <data name="SetupToolsDetected" xml:space="preserve"><value>Google platform tools detected. You can continue to the phone steps.</value></data>
+  <data name="SetupToolsNeeded" xml:space="preserve"><value>ADB is needed to reach your phone. Download the verified Google tools below, or choose your own adb.exe in Preferences.</value></data>
+  <data name="SetupConsent" xml:space="preserve"><value>I have read and accept the Android SDK terms for this download.</value></data>
+  <data name="SetupReadTerms" xml:space="preserve"><value>Read Google's SDK terms</value></data>
+  <data name="SetupDownloadTools" xml:space="preserve"><value>Download Google platform tools</value></data>
+  <data name="SetupDownloadNote" xml:space="preserve"><value>Downloaded directly from Google, verified against a pinned SHA-256, and installed for your Windows account. Not included in this project's download.</value></data>
+  <data name="SetupStep2Heading" xml:space="preserve"><value>2 · Prepare your Android phone</value></data>
+  <data name="SetupPhoneInstructions" xml:space="preserve"><value>Open Settings → About phone → Build number and tap it seven times. On Samsung, Build number is under Software information. Enter your phone PIN if asked. Then enable USB debugging in Developer options.</value></data>
+  <data name="SetupStep3Heading" xml:space="preserve"><value>3 · Connect and authorize</value></data>
+  <data name="SetupConnectInstructions" xml:space="preserve"><value>Connect a data-capable USB cable, unlock the phone and approve its Allow USB debugging prompt. Only authorize a computer you trust. Choose the phone in USB Relay and click {0}.</value></data>
+  <data name="SetupStep4Heading" xml:space="preserve"><value>4 · Approve Android's VPN</value></data>
+  <data name="SetupVpnInstructions" xml:space="preserve"><value>On the phone, open USB Relay, tap {0} and approve Android's VPN request. This replaces another active VPN. These security prompts cannot be bypassed automatically.</value></data>
+  <data name="SetupOpenGuide" xml:space="preserve"><value>Open the detailed offline guide</value></data>
+  <data name="SetupDone" xml:space="preserve"><value>Done · show my devices</value></data>
+  <data name="SetupConsentRequired" xml:space="preserve"><value>Read the SDK terms and tick the consent box before downloading. You can also use your own adb.exe.</value></data>
+  <data name="SetupDownloading" xml:space="preserve"><value>Downloading and verifying Google's platform tools…</value></data>
+  <data name="SetupToolsReady" xml:space="preserve"><value>Platform tools are ready. The app will detect your authorized USB phone automatically.</value></data>
+  <data name="SetupDownloadCancelled" xml:space="preserve"><value>Download cancelled. No incomplete tools were installed.</value></data>
+  <data name="SetupOpenFailed" xml:space="preserve"><value>Could not open the guide or website. See the documents included with the app.</value></data>
 </root>

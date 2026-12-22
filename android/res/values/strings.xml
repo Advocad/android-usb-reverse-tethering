@@ -34,6 +34,12 @@
     <string name="main_vpn_settings_cd">Open Android VPN settings</string>
     <string name="main_about_cd">About USB Relay and the GPL license</string>
 
+    <!-- UsbVpnService notification -->
+    <string name="notification_channel_name">USB connection</string>
+    <string name="notification_connecting">Connecting over USB</string>
+    <string name="notification_traffic_format">Up %1$d packets / Down %2$d packets / TUN drops %3$d</string>
+    <string name="notification_disconnect">Disconnect</string>
+
     <!-- AboutDialog -->
     <string name="about_title">About USB Relay</string>
     <string name="about_message">Copyright 2026 USB Relay contributors.\n\nFree software under GNU GPL version 3 only. You may redistribute and modify it under that license. This program comes with no warranty.</string>
