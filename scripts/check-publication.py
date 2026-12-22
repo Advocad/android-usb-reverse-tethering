@@ -1,40 +1,100 @@
 """Fail closed on accidental private files, private text, or missing public docs."""
-from pathlib import Path
+import argparse
 import json
+import os
 import re
 import subprocess
 import sys
 from html.parser import HTMLParser
+from pathlib import Path, PurePosixPath
+from stat import S_ISREG
 from urllib.parse import urlsplit
 
 root=Path(__file__).resolve().parent.parent
-command=['git','ls-files','--cached','--others','--exclude-standard']
-files=subprocess.run(command,cwd=root,check=True,capture_output=True,text=True).stdout.splitlines()
+
+
+def git_records(command, *args):
+    output = subprocess.check_output(["git", command, "-z", *args], cwd=root)
+    return output.rstrip(b"\0").split(b"\0") if output else []
+
+
+def git_paths(*args):
+    return {os.fsdecode(path) for path in git_records("ls-files", *args)}
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--commit", help="Inspect selected files in a specific committed tree")
+args = parser.parse_args()
+committed = None
+if args.commit is not None:
+    if not re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", args.commit):
+        parser.error("--commit requires a full Git commit ID")
+    committed = {}
+    for record in git_records("ls-tree", "--full-tree", "-r", f"{args.commit}^{{commit}}"):
+        metadata, path = record.split(b"\t", 1)
+        mode, _, object_id = metadata.split()
+        committed[os.fsdecode(path)] = (mode, object_id.decode("ascii"))
+    tracked = set(committed)
+    files = tracked
+    deleted = set()
+else:
+    tracked = git_paths("--cached")
+    files = tracked | git_paths("--others", "--exclude-standard")
+    deleted = git_paths("--deleted")
+
 forbidden_ext={'.keystore','.jks','.dpapi','.pfx','.p12'}
 text_ext={'.md','.go','.java','.cs','.xaml','.xml','.yml','.yaml','.ps1','.py','.json','.toml','.txt','.mod','.sum','.html','.iss','.pem'}
 failures=[]
-for name in files:
-    path=root/name
-    parts=Path(name).parts
-    if any(part in {'.local','build','results','bin','obj','.git','.orchestration','audit'} for part in parts) or parts[:2]==('docs','duet-dev') or path.suffix.lower() in forbidden_ext or path.name.endswith('.private.json'):
-        failures.append('Private/generated file selected: '+name);continue
-    if path.name in {'progress.md','desktop-plan.md'}:failures.append('Private work notes selected: '+name)
-    if path.suffix.lower() not in text_ext or not path.is_file():continue
-    text=path.read_text(encoding='utf-8-sig')
-    if re.search(r'-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----',text):failures.append('Private-key block: '+name)
+for name in sorted(files):
+    relative = PurePosixPath(name)
+    label = name if name.isprintable() else repr(name)
+    path = root.joinpath(*relative.parts)
+    if (relative.is_absolute() or '..' in relative.parts or relative.as_posix() != name
+            or not path.is_relative_to(root) or path.relative_to(root).as_posix() != name):
+        failures.append('Invalid selected path: ' + label)
+        continue
+    suffix = relative.suffix.lower()
+    if any(part in {'.local','build','results','bin','obj','.git','.orchestration','audit'} for part in relative.parts) or relative.parts[:2]==('docs','duet-dev') or suffix in forbidden_ext or relative.name.endswith('.private.json'):
+        failures.append('Private/generated file selected: '+label);continue
+    if relative.name in {'progress.md','desktop-plan.md'}:failures.append('Private work notes selected: '+label)
+    try:
+        if committed is not None:
+            mode, object_id = committed[name]
+            regular_file = mode in {b'100644', b'100755'}
+        else:
+            try:
+                mode = path.lstat().st_mode
+            except (FileNotFoundError, NotADirectoryError):
+                if name in deleted:
+                    continue
+                raise
+            regular_file = S_ISREG(mode) and path.resolve(strict=True).is_relative_to(root)
+        if not regular_file:
+            failures.append('Selected path is not a regular repository file: ' + label)
+            continue
+        if suffix not in text_ext:
+            continue
+        if committed is not None:
+            text = subprocess.check_output(['git', 'cat-file', 'blob', object_id], cwd=root).decode('utf-8-sig')
+        else:
+            text = path.read_text(encoding='utf-8-sig')
+    except (OSError, UnicodeError, subprocess.CalledProcessError) as error:
+        failures.append(f'Cannot inspect selected file: {label} ({type(error).__name__})')
+        continue
+    if re.search(r'-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----',text):failures.append('Private-key block: '+label)
     if not name.startswith('third_party/'):
-        if re.search(r'\b[A-Z]:[/\\]Users[/\\](?!Public\b|Default\b)[^/\\\s]+',text,re.I):failures.append('Personal Windows home path: '+name)
-        if re.search(r'[A-Z0-9._%+-]+@(?:gmail|hotmail|outlook|icloud)\.com',text,re.I):failures.append('Personal email: '+name)
-        if any(character in text for character in '\u011f\u011e\u0131\u0130\u015f\u015e'):failures.append('Non-English Turkish text: '+name)
+        if re.search(r'\b[A-Z]:[/\\]Users[/\\](?!Public\b|Default\b)[^/\\\s]+',text,re.I):failures.append('Personal Windows home path: '+label)
+        if re.search(r'[A-Z0-9._%+-]+@(?:gmail|hotmail|outlook|icloud)\.com',text,re.I):failures.append('Personal email: '+label)
+        if any(character in text for character in '\u011f\u011e\u0131\u0130\u015f\u015e'):failures.append('Non-English Turkish text: '+label)
     if name.startswith(('docs/','site/')) or name=='README.md':
-        if re.search(r'(?i)\b(?:test[ _-]?id|device[ _-]?serial|phone[ _-]?serial)\s*[:=]?\s*[A-Za-z0-9]{8,}',text):failures.append('Session/device identifier in public documentation: '+name)
-        if re.search(r'\bSM-S[0-9]{3}[A-Z]?\b',text):failures.append('Device-specific model in public documentation: '+name)
-        if re.search(r'(?:\.\./)?(?:results/|\.local/)',text):failures.append('Private evidence link in public documentation: '+name)
+        if re.search(r'(?i)\b(?:test[ _-]?id|device[ _-]?serial|phone[ _-]?serial)\s*[:=]?\s*[A-Za-z0-9]{8,}',text):failures.append('Session/device identifier in public documentation: '+label)
+        if re.search(r'\bSM-S[0-9]{3}[A-Z]?\b',text):failures.append('Device-specific model in public documentation: '+label)
+        if re.search(r'(?:\.\./)?(?:results/|\.local/)',text):failures.append('Private evidence link in public documentation: '+label)
     if path.suffix=='.md':
         for link in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)',text):
             if re.match(r'^[a-z]+:',link) or link.startswith('#'):continue
             target=(path.parent/link.split('#',1)[0]).resolve()
-            if not target.is_relative_to(root) or not target.exists():failures.append('Broken local link in '+name+': '+link)
+            if not target.is_relative_to(root) or not target.exists():failures.append('Broken local link in '+label+': '+link)
 required=['docs/reverse-tethering-engineering.md','site/engineering.html','LICENSE','README.md','CONTRIBUTING.md','SECURITY.md','PRIVACY.md','docs/INSTALLATION.md','docs/START-HERE.html','packaging/platform-tools.json','packaging/android-signing-certificate.pem']
 for name in required:
     if not (root/name).is_file():failures.append('Missing public file: '+name)
@@ -107,7 +167,6 @@ for renderer in ("render-guide.py", "render-engineering.py"):
         failures.append("HTML render mismatch: " + renderer)
 
 public_docs = (root / "packaging/public-docs.txt").read_text(encoding="utf-8").splitlines()
-tracked = set(subprocess.check_output(["git", "ls-files"], cwd=root, text=True).splitlines())
 for name in public_docs:
     if not name.startswith("docs/") or name not in tracked or not (root / name).is_file():
         failures.append("Invalid packaged documentation: " + name)
