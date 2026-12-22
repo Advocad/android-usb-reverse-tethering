@@ -1,7 +1,17 @@
 $ErrorActionPreference='Stop'
+. "$PSScriptRoot\WindowsPayload.ps1"
 $root=Split-Path $PSScriptRoot -Parent
 $version=Get-Content -Raw (Join-Path $root 'version.json') | ConvertFrom-Json
-$installer=Join-Path $root ('build\release\artifacts\USB-Relay-'+$version.version+'-windows-x64-setup.exe')
+$release=Join-Path $root 'build\release'
+$artifacts=Join-Path $release 'artifacts'
+$installerName='USB-Relay-'+$version.version+'-windows-x64-setup.exe'
+$installer=Join-Path $artifacts $installerName
+$expectedPayload=@(Read-WindowsPayloadInventory (Join-Path $release 'windows-x64.sha256'))
+$setupHash=(Get-FileHash -Algorithm SHA256 -LiteralPath $installer).Hash.ToLowerInvariant()
+$setupChecksum=$setupHash+'  '+$installerName
+if ($setupChecksum -cnotin (Get-Content -LiteralPath (Join-Path $artifacts 'SHA256SUMS.txt'))) {
+ throw 'Installer artifact checksum does not match the build'
+}
 $target=Join-Path $root '.local\installer-smoke'
 $exe=Join-Path $target 'UsbRelay.exe'
 if (Test-Path -LiteralPath $target) {throw 'Installer smoke directory already exists; inspect it before rerunning'}
@@ -13,6 +23,7 @@ $first=Start-Process -FilePath $installer -ArgumentList $arguments -WindowStyle 
 if ($first.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $exe)) {throw 'First installer run failed'}
 $primary=$null
 try {
+ Assert-WindowsPayloadInventory $expectedPayload @(Get-WindowsPayloadInventory $target -Installed) 'first install'
  $self=Start-Process -FilePath $exe -ArgumentList @('--self-test','--output',('"'+(Join-Path $root '.local\installed-preview.png')+'"')) -WindowStyle Hidden -Wait -PassThru
  if ($self.ExitCode -ne 0) {throw 'Installed self-contained app failed its native self-tests'}
  $primary=Start-Process -FilePath $exe -ArgumentList '--background' -WindowStyle Hidden -PassThru
@@ -20,8 +31,7 @@ try {
  $update=Start-Process -FilePath $installer -ArgumentList $arguments -WindowStyle Hidden -Wait -PassThru
  if ($update.ExitCode -ne 0) {throw 'Updating a running installed app failed'}
  if (-not $primary.WaitForExit(15000)) {throw 'Installer did not cleanly stop the old app'}
- $expected=Join-Path $root 'build\release\windows-x64\UsbRelay.exe'
- if ((Get-FileHash -LiteralPath $expected).Hash -ne (Get-FileHash -LiteralPath $exe).Hash) {throw 'Updated app differs from the built release'}
+ Assert-WindowsPayloadInventory $expectedPayload @(Get-WindowsPayloadInventory $target -Installed) 'updated install'
 } finally {
  if ($primary -and -not $primary.HasExited) {Start-Process -FilePath $exe -ArgumentList @('--exit','--wait') -WindowStyle Hidden -Wait}
  $uninstaller=Join-Path $target 'unins000.exe'
@@ -33,4 +43,4 @@ try {
 if (Test-Path -LiteralPath $exe) {throw 'Installed app remained after uninstall'}
 $after=(Get-ItemProperty -LiteralPath $runPath -Name UsbReverseTether -ErrorAction SilentlyContinue).UsbReverseTether
 if ($before -ne $after) {throw 'Installer changed an unrelated startup registration'}
-Write-Output 'PASS: per-user install, self-contained startup, update of running app, graceful shutdown, uninstall, preserved startup state'
+Write-Output 'PASS: exact per-user install and update file inventories, self-contained startup, graceful shutdown, uninstall, preserved startup state'
