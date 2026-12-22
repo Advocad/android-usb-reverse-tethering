@@ -7,11 +7,13 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 Add-Type -AssemblyName System.Security
+. "$PSScriptRoot\WindowsPayload.ps1"
 $root = Split-Path $PSScriptRoot -Parent
 Push-Location $root
 $oldKey=$env:USB_RELAY_KEYSTORE
 $oldPassword=$env:USB_RELAY_SIGNING_PASSWORD
 $stage=$null
+$stagedInventory=$null
 $backup=$null
 $promoted=$false
 try {
@@ -20,11 +22,13 @@ try {
  $release=Join-Path $build 'release'
  $output=Join-Path $release 'windows-x64'
  $artifacts=Join-Path $release 'artifacts'
+ $inventory=Join-Path $release 'windows-x64.sha256'
  foreach ($directory in @($build,$release,$output,$artifacts)) {
   if ((Test-Path -LiteralPath $directory) -and ((Get-Item -LiteralPath $directory -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
    throw 'Release directories must not be reparse points'
   }
  }
+ if (Test-Path -LiteralPath $inventory) {$null=Read-WindowsPayloadInventory $inventory}
  if (@(Get-Process -Name UsbRelay -ErrorAction SilentlyContinue | Where-Object {$_.Path -eq (Join-Path $output 'UsbRelay.exe')}).Count -gt 0) { throw 'Exit the release app before rebuilding it' }
  $expectedBuildRoot=[IO.Path]::GetFullPath((Join-Path $root 'build\release'))+[IO.Path]::DirectorySeparatorChar
  $resolvedOutput=[IO.Path]::GetFullPath($output)
@@ -66,21 +70,35 @@ try {
  foreach($file in @('README.md','THIRD_PARTY_NOTICES.md','SECURITY.md','PRIVACY.md')) { Copy-Item -LiteralPath $file -Destination $output -Force }
  Copy-Item LICENSE (Join-Path $output 'LICENSE.txt') -Force
  Copy-Item docs\START-HERE.html (Join-Path $output 'START-HERE.html') -Force
- Copy-Item third_party -Destination $output -Recurse -Force
- foreach($relative in Get-Content packaging\public-docs.txt) {
-  if (-not $relative.StartsWith('docs/') -or $relative.Contains('..') -or $relative.Contains(':')) {throw 'Unsafe public documentation path'}
+ $notices=Join-Path $output 'third_party'
+ New-Item -ItemType Directory -Path $notices | Out-Null
+ $checkoutNotices=Get-Item -LiteralPath (Join-Path $root 'third_party') -Force
+ if (-not $checkoutNotices.PSIsContainer -or ($checkoutNotices.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+  throw 'Checkout notice directory must be a regular directory'
+ }
+ foreach($name in @('btree-LICENSE','gvisor-LICENSE','inno-setup-LICENSE.txt','x-exp-LICENSE','x-sys-LICENSE','x-time-LICENSE')) {
+  $source=Get-Item -LiteralPath (Join-Path $checkoutNotices.FullName $name) -Force
+  if ($source.PSIsContainer -or ($source.Attributes -band [IO.FileAttributes]::ReparsePoint)) {throw "Invalid checkout notice: $name"}
+  Copy-Item -LiteralPath $source.FullName -Destination $notices
+ }
+ foreach($relative in Get-Content -LiteralPath packaging\public-docs.txt -Encoding UTF8) {
+  if (-not $relative.StartsWith('docs/',[StringComparison]::Ordinal) -or -not (Test-WindowsPayloadPath $relative)) {throw 'Unsafe public documentation path'}
   $destination=Join-Path $output $relative
   New-Item -ItemType Directory -Force -Path (Split-Path $destination -Parent) | Out-Null
   Copy-Item -LiteralPath (Join-Path $root $relative) -Destination $destination -Force
  }
  go list -m all | Set-Content (Join-Path $output 'modules.txt') -Encoding UTF8
  $goRoot=go env GOROOT
- Copy-Item (Join-Path $goRoot 'LICENSE') (Join-Path $output 'third_party\go-LICENSE.txt') -Force
+ Copy-Item -LiteralPath (Join-Path $goRoot 'LICENSE') -Destination (Join-Path $notices 'go-LICENSE.txt')
  $nugetRoot=if($env:NUGET_PACKAGES){$env:NUGET_PACKAGES}else{Join-Path $env:USERPROFILE '.nuget\packages'}
- foreach($package in @('microsoft.netcore.app.runtime.win-x64','microsoft.windowsdesktop.app.runtime.win-x64')) {
+ $runtimeNotices=@{
+  'microsoft.netcore.app.runtime.win-x64'=@('LICENSE.TXT','THIRD-PARTY-NOTICES.TXT')
+  'microsoft.windowsdesktop.app.runtime.win-x64'=@('LICENSE')
+ }
+ foreach($package in $runtimeNotices.Keys) {
   $packageRoot=Join-Path $nugetRoot ($package+'\'+$version.dotnetRuntime)
-  foreach($file in @(Get-ChildItem -LiteralPath $packageRoot -File | Where-Object {$_.Name -match 'LICENSE|NOTICE'})) {
-   Copy-Item $file.FullName (Join-Path $output ('third_party\'+$package+'-'+$file.Name)) -Force
+  foreach($name in $runtimeNotices[$package]) {
+   Copy-Item -LiteralPath (Join-Path $packageRoot $name) -Destination (Join-Path $notices ($package+'-'+$name))
   }
  }
  $buildInfo=@{version=$version.version;androidPackage=$version.androidPackage;androidSigningCertificateSHA256=$expected;go=(go version);dotnetSDK=(dotnet --version);dotnetRuntime=$version.dotnetRuntime;source=$version.repository}
@@ -91,11 +109,14 @@ try {
  $ErrorActionPreference=$previousPreference
  if ($commitExit -eq 0) {$buildInfo.commit=$commit.Trim()}
  $buildInfo | ConvertTo-Json | Set-Content (Join-Path $output 'BUILD-INFO.json') -Encoding UTF8
+ $payloadInventory=@(Get-WindowsPayloadInventory $output | Sort-Object)
  $selfTest=Start-Process -FilePath (Join-Path $output 'UsbRelay.exe') -ArgumentList @('--self-test','--output',('"'+(Join-Path $root '.local\release-preview.png')+'"')) -WindowStyle Hidden -Wait -PassThru
  if ($selfTest.ExitCode -ne 0) {throw 'Release desktop self-test failed'}
  $prefix='USB-Relay-'+$version.version
  $stage=Join-Path $release ('artifacts-stage-'+[guid]::NewGuid())
  New-Item -ItemType Directory -Path $stage | Out-Null
+ $stagedInventory=$stage+'.sha256'
+ [IO.File]::WriteAllLines($stagedInventory,[string[]]$payloadInventory)
  $portableName=$prefix+'-windows-x64-portable.zip'
  $apkName=$prefix+'-android.apk'
  $names=@($portableName,$apkName,'BUILD-INFO.json',($prefix+'-windows-x64-setup.exe'))
@@ -115,13 +136,23 @@ try {
  }
  $sums=@($names | Sort-Object | ForEach-Object { (Get-FileHash -LiteralPath (Join-Path $stage $_) -Algorithm SHA256).Hash.ToLowerInvariant()+'  '+$_ })
  [IO.File]::WriteAllLines((Join-Path $stage 'SHA256SUMS.txt'),$sums,(New-Object Text.UTF8Encoding($false)))
- & "$PSScriptRoot\Test-ReleasePackage.ps1" -Artifacts $stage -SkipSourceArchive:$SkipSourceArchive
+ & "$PSScriptRoot\Test-ReleasePackage.ps1" -Artifacts $stage -PayloadInventory $stagedInventory -SkipSourceArchive:$SkipSourceArchive
  if (Test-Path -LiteralPath $artifacts) {
   $backup=Join-Path $release ('artifacts-previous-'+[guid]::NewGuid())
   [IO.Directory]::Move($artifacts,$backup)
  }
  try {
   [IO.Directory]::Move($stage,$artifacts)
+  try {
+   if ([IO.File]::Exists($inventory)) {
+    [IO.File]::Replace($stagedInventory,$inventory,[NullString]::Value)
+   } else {
+    [IO.File]::Move($stagedInventory,$inventory)
+   }
+  } catch {
+   [IO.Directory]::Move($artifacts,$stage)
+   throw
+  }
   $promoted=$true
  } catch {
   if ($backup) {[IO.Directory]::Move($backup,$artifacts)}
@@ -133,5 +164,6 @@ try {
  $env:USB_RELAY_SIGNING_PASSWORD=$oldPassword
  Pop-Location
  if ($stage -and (Test-Path -LiteralPath $stage)) {Remove-Item -LiteralPath $stage -Recurse -Force}
+ if ($stagedInventory -and (Test-Path -LiteralPath $stagedInventory)) {Remove-Item -LiteralPath $stagedInventory -Force}
  if ($promoted -and $backup) {Remove-Item -LiteralPath $backup -Recurse -Force}
 }
